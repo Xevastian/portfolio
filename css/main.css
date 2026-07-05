@@ -1,0 +1,33 @@
+:root {
+  --bg-color: #1E1E1E;
+
+  --night-white: #f1f6f9;
+  --night-light-dark: #394867;
+  --night-dark: #212A3E;
+  --night-grey: #9BA4B5;
+
+  --light-white: #FEFDDF;
+  --light-yellow: #FFC81E;
+  --light-orange: #E87F24;
+  --light-blue: #73A5CA;
+
+  --font-body: 'Huninn', 'Segoe UI', sans-serif;
+  --font-title: 'Holtwood One SC', serif;
+}
+
+@font-face {
+  font-family: 'Holtwood One SC';
+  src: url('../assets/fonts/title_font.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Huninn';
+  src: url('../assets/fonts/sub_font.ttf') format('truetype');
+  font-display: swap;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--night-white);
+}

@@ -1,0 +1,7 @@
+main                    # always deployable/stable
+feature/index-setup
+feature/navbar
+feature/landing_frame
+feature/achievements
+feature/projects
+feature/footer
