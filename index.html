@@ -3,14 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Vex's Portfolio</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/index-header.css">
+    <link rel="stylesheet" href="css/index-main.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.svg">
+    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.svg">
 </head>
 <body style="background-color: var(--bg-color);">
-    <!-- Navigation Bar -->
-    <nav>
-        <div class="nav-img">
+    <!-- Header -->
+
+    <header>
+        <div class="header-img">
             <svg viewBox="0 0 100 100">
                 <circle
                     class="line"
@@ -22,11 +27,11 @@
             <img src="assets/svg/astronaut.svg" alt="Astronaut Logo">
         </div>
 
-        <div class="nav-buttons">
+        <div class="header-buttons">
             <button>Professional</button>
             <button>Personal</button>
             <button>Contact</button>
-            <div class="nav-img">
+            <div class="header-img">
                 <svg viewBox="0 0 100 100">
                     <circle
                         class="line"
@@ -37,10 +42,67 @@
                     <img src="assets/svg/moon.svg" alt="Moon">
             </div>
         </div>
-    </nav>
-    <!-- End of Navigation Bar -->
+    </header>
+
+    <!-- End of Header -->
 
     <!-- Welcome Section -->
 
+    <main>
+        <section class="hero">
+            <article class="hero-content">
+                <p class="greeting">Hello World! I'm</p>
+
+                <h1 class="name">Vex Ivan Sumang</h1>
+
+                <p class="tags">
+                    Full Stack Developer | Web Developer | Competitive Programmer | Software Engineer
+                </p>
+
+                <nav class="socials" aria-label="Social links">
+                    <button class="cv-button" href="assets/images/visuals/CV.pdf" target="_blank" rel="noopener noreferrer">
+                        View CV
+                    </button>
+
+                    <a href="https://www.facebook.com/vex.sumang/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <img src="assets/svg/facebook.svg" alt="Facebook">
+                    </a>
+
+                    <a href="https://github.com/Xevastian" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <img src="assets/svg/github.svg" alt="GitHub">
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/vex-ivan-sumang-a73778332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <img src="assets/svg/linkdn.svg" alt="LinkedIn">
+                    </a>
+
+                    <a href="mailto:sumangvex@gmail.com" aria-label="Email">
+                        <img src="assets/svg/mail.svg" alt="Email">
+                    </a>
+                </nav>
+            </article>
+
+            <figure class="hero-image">
+                <svg viewBox="0 0 100 100">
+                    <!-- Outer line -->
+                    <circle
+                        class="line outer"
+                        cx="50"
+                        cy="50"
+                        r="47" />
+
+                    <!-- Inner line -->
+                    <circle
+                        class="line inner"
+                        cx="50"
+                        cy="50"
+                        r="43" />
+                </svg>
+
+                <img src="assets/images/visuals/profile.png" data-hover-src="assets/images/visuals/profile-hover.png" alt="Portrait of Me (:p)">
+            </figure>
+        </section>
+    </main>
+    <script src="js/index-main.js"></script>
 </body>
 </html>
