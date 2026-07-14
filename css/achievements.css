@@ -3,40 +3,82 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2rem;
-    padding: 2rem 5%;
 }
 
 .achievements h1{
-    font-size: clamp(1.5rem, 5vw, 3rem);
     font-family: var(--font-title);
-    font-weight: 700;
+    font-size: clamp(1rem, 3vw, 3rem);
     color: var(--night-white);
+    margin: 0;
 }
 
 .achievement-container{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    margin-bottom: 4rem;
+    gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 2rem);
+    margin: clamp(2rem, 5vw, 4rem) clamp(1rem, 6vw, 6rem);
+    justify-items: center;
 }
 
-.achievement-cards{
-    border: 0.5rem solid var(--light-orange);
-    border-radius: 2rem;
+.achievement-container .card{
+    border: clamp(0.25rem, 1vw, 0.5rem) solid var(--light-orange);
     display: flex;
+    border-radius: clamp(1rem, 2vw, 1.5rem);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    padding: 2rem;
-    padding-top: 0;
+    padding: clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1rem);
+    padding-top: clamp(0.5rem, 1.5vw, 1rem);
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.achievement-container .card img{
+    width: 100%;
+    height: auto;
+    border-radius: clamp(1rem, 2vw, 1.5rem);
+    object-fit: cover;
 }
 
 .card h1{
-    font-size: clamp(0.75rem, 5vw, 1.5rem);
-    margin-top: -1.5rem;
-    background-color: var(--light-orange);
+    font-family: var(--font-title);
+    font-size: clamp(0.75rem, 1.5vw, 1.5rem);
     color: var(--night-white);
+    margin: 0;
+    margin-top: -1.25rem;
+    background-color: var(--light-orange);
     padding: 0.5rem 1rem;
     border-radius: 1rem;
+
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    white-space: nowrap;
+    max-width: calc(100% - 1rem);
+    width: max-content;
+    text-align: center;
+    letter-spacing: 0.05rem;
+
+    overflow: hidden;          
+    text-overflow: ellipsis;   
+}
+
+/* Tablet: drop to 2 columns */
+@media (max-width: 900px) {
+    .achievement-container{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile: drop to 1 column */
+@media (max-width: 600px) {
+    .achievement-container{
+        grid-template-columns: 1fr;
+        margin: 2rem 1.5rem;
+    }
 }
