@@ -20,7 +20,7 @@
 }
 
 .custom-shape-divider-bottom-1783996386 .shape-fill {
-    fill: #FFFFFF;
+    fill: var(--night-white);
 }
 
 .custom-shape-divider-top-1783996415 {
@@ -41,7 +41,5 @@
 }
 
 .custom-shape-divider-top-1783996415 .shape-fill {
-    fill: #FFFFFF;
+    fill: var(--night-white);
 }
-
-/* animation */

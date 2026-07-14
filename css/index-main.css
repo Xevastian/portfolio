@@ -5,7 +5,10 @@ main section {
     gap: clamp(2rem, 5vw, 5rem);
     min-height: calc(100vh - 120px);
     padding: 2rem 5%;
-    padding-bottom: 12px;
+}
+
+main{
+    margin-bottom: 16rem;
 }
 
 article {
@@ -23,6 +26,7 @@ article {
     justify-content: center;
     align-items: center;
     padding-top: 1rem;
+    
 }
 
 .greeting {
