@@ -1,0 +1,47 @@
+.divider {
+    position: relative;
+    top: 65px;
+}
+
+.custom-shape-divider-bottom-1783996386 {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.custom-shape-divider-bottom-1783996386 svg {
+    position: relative;
+    display: block;
+    width: calc(111% + 1.3px);
+    height: 150px;
+    transform: rotateY(180deg);
+}
+
+.custom-shape-divider-bottom-1783996386 .shape-fill {
+    fill: #FFFFFF;
+}
+
+.custom-shape-divider-top-1783996415 {
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+}
+
+.custom-shape-divider-top-1783996415 svg {
+    position: relative;
+    display: block;
+    width: calc(111% + 1.3px);
+    height: 150px;
+}
+
+.custom-shape-divider-top-1783996415 .shape-fill {
+    fill: #FFFFFF;
+}
+
+/* animation */
