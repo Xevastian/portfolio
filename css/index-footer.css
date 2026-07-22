@@ -1,0 +1,162 @@
+ .footer-divider {
+    line-height: 0; /* Removes any extra space around the SVG */
+    background-color: var(--bg); /* Match the content background above it */
+}
+.footer-divider svg {
+    display: block;
+    width: 100%;
+    height: 80px; /* Adjust height of the wave */
+    fill: var();
+    color: var(--night-white);
+}
+
+.footer-divider svg path {
+    fill: var(--night-white);
+}
+
+.footer-wave {
+    background-color: var(--night-white);
+    color: var(--night-dark);
+    padding: 2rem 0 3rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: -1px; 
+}
+
+
+/* Article */
+.footer-container article{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.footer-container article h2, .footer-container article p{
+    margin: 0;
+    color: var(--bg-color);
+}
+
+.footer-container article h2{
+    font-family: var(--font-title);
+    font-size: clamp(.75rem, 2vw, 2rem);
+    
+    letter-spacing: 1;
+    line-height: normal;
+    font-weight: 700;
+}
+
+.footer-container article p{
+    font-size: clamp(.45rem, 1vw, 1rem);
+    letter-spacing: 1;
+    line-height: normal;
+    font-weight: 350;
+}
+
+.footer-container article button{
+    margin-top: 1rem;
+    font-family: var(--font-body);
+    color: var(--bg-color);
+    font-size: clamp(0.6rem, 1.2vw, 1.2rem);
+    background: transparent;
+    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--bg-color);
+    border-radius: 25px;
+    padding: clamp(0.5rem, 1.2vw, 0.75rem) clamp(1rem, 2.5vw, 1.5rem);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Links */
+.footer-links{
+    display: flex;
+    padding: 0 2.5%;
+    justify-content: space-between;
+}
+
+.footer-links h3{
+    font-family: var(--font-title);
+    font-size: clamp(1rem, 3vw, 3rem);
+    color: var(--bg-color);
+    margin: 0;
+    letter-spacing: 1;
+    line-height: normal;
+    font-weight: 700;
+}
+
+.footer-socials {
+    display: flex;
+    gap: clamp(0.25rem, .75vw, .5rem);
+    align-items: center;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.8s forwards;
+}
+
+.footer-socials button {
+    font-family: var(--font-body);
+    color: var(--bg-color);
+    font-size: clamp(0.6rem, 1.2vw, 1.2rem);
+    background: transparent;
+    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--bg-color);
+    border-radius: 25px;
+    padding: clamp(0.5rem, 1.2vw, 0.75rem) clamp(1rem, 2.5vw, 1.5rem);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-socials button:hover,  .footer-container article button:hover{
+    background: var(--bg-color);
+    color: var(--night-white);
+    transform: scale(1.05);
+}
+
+.footer-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(1.4rem, 2.4vw, 2rem);
+    height: clamp(1.4rem, 2.4vw, 2rem);
+    border-radius: 50%;
+    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--bg-color);
+    padding: clamp(0.4rem, 1vw, 0.5rem);
+    color: var(--bg-color);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-socials a:hover {
+
+    transform: scale(1.15) rotate(5deg);
+}
+
+.footer-socials a svg,
+.footer-socials a img {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+
+
+
+/* Bottom */
+.footer-wave__bottom {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-wave__bottom p{
+    margin-top: 0;
+    margin-left: 2.5%;
+}
+.footer-wave__copyright { 
+    color: var(--bg-color);
+    font-size: 0.875em; }
+
+
+.footer-line {
+  border: none;
+  height: 2px;
+  background-color: var(--bg-color);
+  width: 95%; /* Optional: controls the line width */
+}
