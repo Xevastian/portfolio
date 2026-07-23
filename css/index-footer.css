@@ -164,6 +164,10 @@
 
 .footer-wave__bottom p{
     margin-top: 0;
+    font-size: clamp(.5rem, 1vw, 1rem);
+    letter-spacing: 1;
+    line-height: normal;
+    font-weight: 350;
 }
 .footer-wave__copyright { 
     color: var(--bg-color);

@@ -33,17 +33,18 @@ article {
     margin: 0;
     font-family: var(--font-title);
     font-size: clamp(0.46rem, 2.75vw, 2.75rem);
+    font-weight: 300;
     color: var(--night-white);
     line-height: 0.75;
     opacity: 0;
     letter-spacing: 1px;
-    font-weight: 700;
     animation: fadeInUp 0.8s ease-out 0.2s forwards;
 }
 
 .name {
     font-family: var(--font-title);
     font-size: clamp(1rem, 6vw, 6rem);
+    font-weight: 300;
     line-height: 0.9;
     letter-spacing: 1px;
     color: var(--light-orange);
