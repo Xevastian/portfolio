@@ -1,5 +1,5 @@
 .projects{
-    margin-top: 16rem;
+    margin-top: clamp(6rem, 12vw, 16rem);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -10,7 +10,86 @@
     font-family: var(--font-title);
     font-size: clamp(1rem, 3vw, 3rem);
     color: var(--night-white);
-    margin: 0;
+    margin: 0 0 1rem;
+}
+
+.project-carousel {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.project-carousel::before,
+.project-carousel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(2.5rem, 8vw, 5rem);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.project-carousel::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-color), transparent);
+}
+
+.project-carousel::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-color), transparent);
+}
+
+.project-scroll-btn {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(2.5rem, 4vw, 3rem);
+    height: clamp(2.5rem, 4vw, 3rem);
+    border-radius: 50%;
+    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--light-orange);
+    background: rgba(30, 30, 30, 0.85);
+    color: var(--light-orange);
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.project-scroll-btn svg {
+    width: 55%;
+    height: 55%;
+}
+
+.project-scroll-btn--prev {
+    left: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.project-scroll-btn--next {
+    right: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.project-scroll-btn:hover:not(:disabled),
+.project-scroll-btn:focus-visible:not(:disabled) {
+    background: var(--light-orange);
+    color: var(--bg-color);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.project-scroll-btn:disabled {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-50%) scale(0.85);
 }
 
 .project-container{
@@ -21,8 +100,10 @@
     overflow-y: hidden;
     flex-wrap: nowrap;
     scroll-behavior: smooth;
-    padding: 1rem 0;
-
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(3rem, 10vw, 5rem);
+    padding: 1.5rem 0;
+    -webkit-overflow-scrolling: touch;
 }
 
 .project-container::-webkit-scrollbar{
@@ -52,19 +133,46 @@
     position: relative;
     border-radius: clamp(1rem, 2vw, 1.5rem);
     box-sizing: border-box;
+    flex: 0 0 clamp(280px, 85vw, 400px);
+    max-width: clamp(280px, 85vw, 400px);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    background: var(--bg-color);
+    transition:
+        filter 0.35s ease,
+        opacity 0.35s ease,
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
 
+.project-container:has(.project-card:hover) .project-card:not(:hover) {
+    filter: blur(4px);
+    opacity: 0.5;
+    transform: scale(0.96);
+}
 
-    flex: 0 0 400px;   
-    max-width: 400px;
+.project-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--light-yellow);
+    box-shadow:
+        0 16px 40px rgba(232, 127, 36, 0.28),
+        0 0 0 1px rgba(255, 200, 30, 0.15);
+    z-index: 1;
 }
 
 .project-card img {
     width: 100%;
     max-width: 350px;
-    height: 300px;
+    height: clamp(180px, 40vw, 300px);
     object-fit: contain;
     border-radius: clamp(0.5rem, 1.5vw, 1rem);
     margin-bottom: 1rem;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.project-card:hover img {
+    transform: scale(1.04);
 }
 
 .project-card h3{
@@ -73,7 +181,7 @@
     font-weight: 500;
     text-align: center;
     line-height: 1;
-    font-size: 2rem;
+    font-size: clamp(1.25rem, 4vw, 2rem);
     letter-spacing: 1px;
     color: var(--light-yellow);
     font-weight: 500;
@@ -82,4 +190,66 @@
 .project-card p{
     margin-top: .5rem;
     text-align: justify;
+}
+
+/* Laptop */
+@media (min-width: 1024px) and (max-width: 1440px) {
+    .projects {
+        margin-top: 12rem;
+    }
+
+    .project-container {
+        max-width: var(--content-max-width);
+        margin: 0 auto;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+    .projects {
+        margin-top: 8rem;
+    }
+
+    .project-container .project-card:first-child {
+        margin-left: 2rem;
+    }
+
+    .project-container .project-card:last-child {
+        margin-right: 2rem;
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .projects {
+        margin-top: 5rem;
+    }
+
+    .project-container {
+        gap: 1.25rem;
+        scroll-padding-inline: 1rem;
+    }
+
+    .project-container .project-card:first-child {
+        margin-left: 1rem;
+    }
+
+    .project-container .project-card:last-child {
+        margin-right: 1rem;
+    }
+
+    .project-card {
+        flex: 0 0 clamp(260px, 88vw, 340px);
+        max-width: clamp(260px, 88vw, 340px);
+    }
+
+    .project-scroll-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .project-carousel::before,
+    .project-carousel::after {
+        width: 2rem;
+    }
 }

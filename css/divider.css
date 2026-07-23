@@ -44,3 +44,38 @@
 .custom-shape-divider-top-1783996415 .shape-fill {
     fill: var(--night-white);
 }
+
+/* Tablet */
+@media (max-width: 1023px) {
+    .divider {
+        top: 45px;
+    }
+
+    .custom-shape-divider-bottom-1783996386 svg,
+    .custom-shape-divider-top-1783996415 svg {
+        height: 110px;
+    }
+}
+
+@media (max-width: 768px) {
+    .divider {
+        top: 30px;
+    }
+
+    .custom-shape-divider-bottom-1783996386 svg,
+    .custom-shape-divider-top-1783996415 svg {
+        height: 85px;
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .divider {
+        top: 20px;
+    }
+
+    .custom-shape-divider-bottom-1783996386 svg,
+    .custom-shape-divider-top-1783996415 svg {
+        height: 60px;
+    }
+}

@@ -102,7 +102,7 @@
                         cx="50"
                         cy="50"
                         r="47" />
-
+                    
                     <!-- Inner line -->
                     <circle
                         class="line inner"
@@ -207,8 +207,14 @@
 
     <section class="projects">
         <h1>Projects</h1>
-        <div class="project-container">
-            <article class="project-card">
+        <div class="project-carousel">
+            <button type="button" class="project-scroll-btn project-scroll-btn--prev" aria-label="Scroll projects left" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="project-container" tabindex="0" aria-label="Project carousel">
+                <article class="project-card">
                <h3>Tapsitlog</h3>
                 <img src="/assets/images/projects/TapSitLog.png" alt="Project Placeholder">
                 <p>TapSitLog is a QR code-based restaurant ordering system designed to enhance the dining experience and improve operational efficiency. It enables real-time digital ordering, supports contactless service, and provides restaurant staff with management tools to streamline service and reduce errors. </p>    
@@ -228,6 +234,12 @@
                 <img src="/assets/images/projects/Dino Game.png" alt="Project Placeholder">
                 <p>Dino Game is a local multiplayer PvP game built with Python that challenges players through fast-paced, skill-based combat requiring quick reflexes and strategic decision-making. The game features responsive controls, customizable key bindings, and is continuously being improved with new mechanics and gameplay enhancements.</p>
             </article>
+            </div>
+            <button type="button" class="project-scroll-btn project-scroll-btn--next" aria-label="Scroll projects right">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
         </div>
     </section>
 
@@ -287,5 +299,6 @@
     
     <script src="js/index-main.js"></script>
     <script src="js/index-achievement.js"></script>
+    <script src="js/index-project.js"></script>
 </body>
 </html>

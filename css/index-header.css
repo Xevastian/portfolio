@@ -105,3 +105,74 @@ header {
         stroke-dashoffset: 560;
     }
 }
+
+/* Laptop: keep header proportions stable */
+@media (min-width: 1024px) and (max-width: 1440px) {
+    header {
+        max-width: var(--content-max-width);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .header-buttons button {
+        font-size: 0.95rem;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+    header {
+        margin: 0.75rem;
+        padding: 4px 0.75rem;
+    }
+
+    .header-buttons {
+        gap: 0.65rem;
+    }
+
+    .header-buttons button {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 16px;
+    }
+
+    .header-buttons .header-img:last-child {
+        display: none;
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    header {
+        margin: 0.5rem;
+        padding: 6px 0.5rem;
+    }
+
+    .header-img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .header-img img {
+        inset: 8px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .header-buttons {
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header-buttons button {
+        font-size: 0.7rem;
+    }
+}
