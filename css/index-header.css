@@ -1,5 +1,5 @@
 header {
-  background-color: var(--night-white);
+  background-color: var(--header-bg);
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -7,172 +7,175 @@ header {
   padding: 2px 1rem;
   border-radius: 20px;
   margin: 1rem;
+  position: sticky;
+  top: 0.5rem;
+  z-index: 100;
+  box-shadow: 0 4px 20px var(--shadow-color);
+  transition: background-color 0.3s ease;
 }
 
-.header-buttons {
+.header-logo {
+  text-decoration: none;
+  color: inherit;
+}
+
+.header-nav {
   display: flex;
   gap: 1rem;
   align-items: center;
   font-family: var(--font-title);
 }
 
-.header-buttons button {
+.header-nav a {
   font-family: inherit;
   background: transparent;
   border: none;
   cursor: pointer;
-  color: var(--bg-color);
+  color: var(--header-text);
   padding: 0.35rem 0;
   position: relative;
   transition: color 0.25s ease;
+  text-decoration: none;
+  font-size: inherit;
 }
 
-.header-buttons button::after {
+.header-nav a::after {
   content: '';
   position: absolute;
   left: 50%;
   bottom: 0;
   width: 0;
   height: 2px;
-  background-color: var(--night-light-dark);
-  transition: width 0.3s ease, left 0.3s ease, background-color 0.3s ease;
+  background-color: var(--accent);
+  transition: width 0.3s ease, left 0.3s ease;
 }
 
-.header-buttons button:hover,
-.header-buttons button:focus-visible {
-  color: var(--night-light-dark);
+.header-nav a:hover,
+.header-nav a:focus-visible,
+.header-nav a.active {
+  color: var(--accent);
 }
 
-.header-buttons button:hover::after,
-.header-buttons button:focus-visible::after {
+.header-nav a:hover::after,
+.header-nav a:focus-visible::after,
+.header-nav a.active::after {
   width: 100%;
   left: 0;
 }
 
-.header-buttons button:active {
-  transform: scale(0.98);
-  transition: transform 0.15s ease;
-}
-
-
 .header-img {
-    position: relative;
-    width: 56px;
-    height: 56px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
 }
 
 .header-img svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    
-    opacity: 0;
-    transition: opacity 0.3s ease;
-
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
 
-.header-img:hover svg {
-    opacity: 1;
+.header-img:hover svg,
+.header-img:focus-visible svg {
+  opacity: 1;
 }
 
 .header-img img {
-    position: absolute;
-    inset: 10px;
-    width: 32px;
-    height: 32px;
+  position: absolute;
+  inset: 10px;
+  width: 32px;
+  height: 32px;
 }
 
 .line {
-    fill: none;
-    stroke: var(--bg-color);
-    stroke-width: 4;
-    stroke-dasharray: 70 210;  
-    animation: svgAnimation 2.5s linear infinite;
+  fill: none;
+  stroke: var(--header-text);
+  stroke-width: 4;
+  stroke-dasharray: 70 210;
+  animation: svgAnimation 2.5s linear infinite;
 }
-
 
 @keyframes svgAnimation {
-    from {
-        stroke-dashoffset: 0;
-    }
-    to {
-        stroke-dashoffset: 560;
-    }
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 560; }
 }
 
-/* Laptop: keep header proportions stable */
 @media (min-width: 1024px) and (max-width: 1440px) {
-    header {
-        max-width: var(--content-max-width);
-        margin-left: auto;
-        margin-right: auto;
-    }
+  header {
+    max-width: var(--content-max-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    .header-buttons button {
-        font-size: 0.95rem;
-    }
+  .header-nav a {
+    font-size: 0.95rem;
+  }
 }
 
-/* Tablet */
 @media (max-width: 1023px) {
-    header {
-        margin: 0.75rem;
-        padding: 4px 0.75rem;
-    }
+  header {
+    margin: 0.75rem;
+    padding: 4px 0.75rem;
+  }
 
-    .header-buttons {
-        gap: 0.65rem;
-    }
+  .header-nav {
+    gap: 0.65rem;
+  }
 
-    .header-buttons button {
-        font-size: 0.85rem;
-    }
+  .header-nav a {
+    font-size: 0.85rem;
+  }
 }
 
 @media (max-width: 768px) {
-    header {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.5rem;
-        border-radius: 16px;
-    }
+  header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-radius: 16px;
+  }
 
-    .header-buttons .header-img:last-child {
-        display: none;
-    }
+  .header-nav .theme-toggle {
+    display: none;
+  }
 }
 
-/* Phone */
 @media (max-width: 600px) {
-    header {
-        margin: 0.5rem;
-        padding: 6px 0.5rem;
-    }
+  header {
+    margin: 0.5rem;
+    padding: 6px 0.5rem;
+  }
 
-    .header-img {
-        width: 44px;
-        height: 44px;
-    }
+  .header-img {
+    width: 44px;
+    height: 44px;
+  }
 
-    .header-img img {
-        inset: 8px;
-        width: 28px;
-        height: 28px;
-    }
+  .header-img img {
+    inset: 8px;
+    width: 28px;
+    height: 28px;
+  }
 
-    .header-buttons {
-        gap: 0.4rem;
-        flex-wrap: wrap;
-        justify-content: space-between;
-    }
+  .header-nav {
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 
-    .header-buttons button {
-        font-size: 0.7rem;
-    }
+  .header-nav a {
+    font-size: 0.7rem;
+  }
 }

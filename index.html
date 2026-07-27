@@ -1,12 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vex's Portfolio</title>
+    <meta name="description" content="Portfolio of Vex Ivan Sumang — Computer Science student, full-stack developer, and competitive programmer graduating July 2026 from Batangas State University.">
+    <meta name="author" content="Vex Ivan Sumang">
+    <meta property="og:title" content="Vex Ivan Sumang | Full-Stack Developer">
+    <meta property="og:description" content="CS student · Cum Laude · MERN Stack · Python · C++ · Competitive Programming">
+    <meta property="og:type" content="website">
+    <title>Vex Ivan Sumang | Full-Stack Developer</title>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/page-bg.css">
     <link rel="stylesheet" href="css/index-header.css">
     <link rel="stylesheet" href="css/index-main.css">
+    <link rel="stylesheet" href="css/sections.css">
     <link rel="stylesheet" href="css/divider.css">
     <link rel="stylesheet" href="css/index-achievements.css">
     <link rel="stylesheet" href="css/index-project.css">
@@ -15,106 +22,89 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.svg">
     <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.svg">
 </head>
-<body style="background-color: var(--bg-color);">
-    <!-- Header -->
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="page-bg" aria-hidden="true">
+        <div class="page-bg__gradient"></div>
+        <span class="page-bg__orb page-bg__orb--1"></span>
+        <span class="page-bg__orb page-bg__orb--2"></span>
+        <span class="page-bg__orb page-bg__orb--3"></span>
+        <span class="page-bg__orb page-bg__orb--4"></span>
+        <span class="page-bg__orb page-bg__orb--5"></span>
+    </div>
 
     <header>
-        <div class="header-img">
-            <svg viewBox="0 0 100 100">
-                <circle
-                    class="line"
-                    cx="50"
-                    cy="50"
-                    r="45" />
+        <a class="header-logo header-img" href="#" aria-label="Back to top">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="line" cx="50" cy="50" r="45" />
             </svg>
+            <img src="assets/svg/astronaut.svg" alt="">
+        </a>
 
-            <img src="assets/svg/astronaut.svg" alt="Astronaut Logo">
-        </div>
-
-        <div class="header-buttons">
-            <button>Professional</button>
-            <button>Personal</button>
-            <button>Contact</button>
-            <div class="header-img">
-                <svg viewBox="0 0 100 100">
-                    <circle
-                        class="line"
-                        cx="50"
-                        cy="50"
-                        r="45" />
+        <nav class="header-nav" aria-label="Primary">
+            <a href="#about" data-section="about">Professional</a>
+            <a href="#personal" data-section="personal">Personal</a>
+            <a href="#contact" data-section="contact">Contact</a>
+            <button type="button" class="header-img theme-toggle" aria-label="Switch to light mode" title="Light mode">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="line" cx="50" cy="50" r="45" />
                 </svg>
-                    <img src="assets/svg/moon.svg" alt="Moon">
-            </div>
-        </div>
+                <img src="assets/svg/moon.svg" alt="">
+            </button>
+        </nav>
     </header>
 
-    <!-- End of Header -->
-
-    <!-- Welcome Frame -->
-
-    <main>
-        <section class="hero">
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" aria-label="Introduction">
             <article class="hero-content">
                 <p class="greeting">Hello World! I'm</p>
-
                 <h1 class="name">Vex Ivan Sumang</h1>
-
                 <p class="tags">
-                    Full Stack Developer | Web Developer | Competitive Programmer | Software Engineer
+                    Computer Science Student · Full-Stack Developer · Competitive Programmer
                 </p>
+                <p class="hero-subtitle">B.S. Computer Science, Cum Laude · Dean's Lister · Graduating July 2026</p>
 
                 <nav class="socials" aria-label="Social links">
-                    <button class="cv-button" href="assets/images/visuals/CV.pdf" target="_blank" rel="noopener noreferrer">
-                        View CV
-                    </button>
+                    <a class="btn btn--outline" href="assets/images/visuals/CV.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
 
-                    <a href="https://www.facebook.com/vex.sumang/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="#E87F24" class="bi bi-facebook" viewBox="0 0 16 16" id="Facebook--Streamline-Bootstrap" height="16" width="16">
-                            <path d="M16 8.049c0 -4.446 -3.582 -8.05 -8 -8.05C3.58 0 -0.002 3.603 -0.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0 -2.017 1.195 -3.131 3.022 -3.131 0.876 0 1.791 0.157 1.791 0.157v1.98h-1.009c-0.993 0 -1.303 0.621 -1.303 1.258v1.51h2.218l-0.354 2.326H9.25V16c3.824 -0.604 6.75 -3.934 6.75 -7.951" stroke-width="1"></path>
+                    <a class="social-link" href="https://github.com/Xevastian" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59 0.4 0.07 0.55-0.17 0.55-0.38 0-0.19-0.01-0.82-0.01-1.49-2.01 0.37-2.53-0.49-2.69-0.94-0.09-0.23-0.48-0.94-0.82-1.13-0.28-0.15-0.68-0.52-0.01-0.53 0.63-0.01 1.08 0.58 1.23 0.82 0.72 1.21 1.87 0.87 2.33 0.66 0.07-0.52 0.28-0.87 0.51-1.07-1.78-0.2-3.64-0.89-3.64-3.95 0-0.87 0.31-1.59 0.82-2.15-0.08-0.2-0.36-1.02 0.08-2.12 0 0 0.67-0.21 2.2 0.82 0.64-0.18 1.32-0.27 2-0.27s1.36 0.09 2 0.27c1.53-1.04 2.2-0.82 2.2-0.82 0.44 1.1 0.16 1.92 0.08 2.12 0.51 0.56 0.82 1.27 0.82 2.15 0 3.07-1.87 3.75-3.65 3.95 0.29 0.25 0.54 0.73 0.54 1.48 0 1.07-0.01 1.93-0.01 2.2 0 0.21 0.15 0.46 0.55 0.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
                         </svg>
                     </a>
 
-                    <a href="https://github.com/Xevastian" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="#E87F24" class="bi bi-github" viewBox="0 0 16 16" id="Github--Streamline-Bootstrap" height="16" width="16">
-                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59 0.4 0.07 0.55 -0.17 0.55 -0.38 0 -0.19 -0.01 -0.82 -0.01 -1.49 -2.01 0.37 -2.53 -0.49 -2.69 -0.94 -0.09 -0.23 -0.48 -0.94 -0.82 -1.13 -0.28 -0.15 -0.68 -0.52 -0.01 -0.53 0.63 -0.01 1.08 0.58 1.23 0.82 0.72 1.21 1.87 0.87 2.33 0.66 0.07 -0.52 0.28 -0.87 0.51 -1.07 -1.78 -0.2 -3.64 -0.89 -3.64 -3.95 0 -0.87 0.31 -1.59 0.82 -2.15 -0.08 -0.2 -0.36 -1.02 0.08 -2.12 0 0 0.67 -0.21 2.2 0.82 0.64 -0.18 1.32 -0.27 2 -0.27s1.36 0.09 2 0.27c1.53 -1.04 2.2 -0.82 2.2 -0.82 0.44 1.1 0.16 1.92 0.08 2.12 0.51 0.56 0.82 1.27 0.82 2.15 0 3.07 -1.87 3.75 -3.65 3.95 0.29 0.25 0.54 0.73 0.54 1.48 0 1.07 -0.01 1.93 -0.01 2.2 0 0.21 0.15 0.46 0.55 0.38A8.01 8.01 0 0 0 16 8c0 -4.42 -3.58 -8 -8 -8" stroke-width="1"></path>
+                    <a class="social-link" href="https://leetcode.com/u/NotVex/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362c.117.751.348 1.477.684 2.149l1.527 3.01c.238.475.509.926.808 1.35l3.184 4.169a1.374 1.374 0 0 0 2.198 0l3.184-4.169c.3-.424.57-.875.808-1.35l1.527-3.01a5.495 5.495 0 0 0 .684-2.149 5.527 5.527 0 0 0 .062-2.362 5.35 5.35 0 0 0-.125-.513 5.266 5.266 0 0 0-1.209-2.104l-3.854-4.126L14.444.438A1.374 1.374 0 0 0 13.483 0zM9.89 8.511l1.358-1.456 4.752 5.104h-2.476l-3.634-3.648zm5.11 7.489H7.73l2.489-2.521 2.489 2.521h2.392zm1.934-1.456L16.5 13.989l-1.358 1.456-3.634-3.648h2.476l4.05 4.256z"/>
                         </svg>
                     </a>
 
-                    <a href="https://www.linkedin.com/in/vex-ivan-sumang-a73778332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="Logmein-Logo-1--Streamline-Logos" height="24" width="24">
-                            <path fill="#E87F24" fill-rule="evenodd" d="M23 12c0 6.075 -4.925 11 -11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11ZM6.25 17.5v-12h2.5v12h-2.5Zm7 -8.71a4 4 0 0 1 5.5 3.71v5h-2.5v-5a1.5 1.5 0 0 0 -3 0v5h-2.5v-9h2.5v0.29Z" clip-rule="evenodd" stroke-width="1"></path>
+                    <a class="social-link" href="https://www.linkedin.com/in/vex-ivan-sumang-a73778332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M23 12c0 6.075-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11ZM6.25 17.5v-12h2.5v12h-2.5Zm7-8.71a4 4 0 0 1 5.5 3.71v5h-2.5v-5a1.5 1.5 0 0 0-3 0v5h-2.5v-9h2.5v0.29Z" clip-rule="evenodd"/>
                         </svg>
                     </a>
 
-                    <a href="mailto:sumangvex@gmail.com" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" id="Mail--Streamline-Ionic-Filled" height="48" width="48">
-                            <path fill="#E87F24" d="M41.6399 5.52H6.36c-1.559 0.0017 -3.0536 0.6217 -4.1559 1.7241C1.1017 8.3463 0.4817 9.8411 0.48 11.3999v25.2c0.0017 1.559 0.6217 3.0536 1.7241 4.156C3.3064 41.8583 4.801 42.4783 6.36 42.48h35.2799c1.559 -0.0017 3.0536 -0.6217 4.156 -1.7241 1.1024 -1.1024 1.7224 -2.597 1.7241 -4.156v-25.2c-0.0017 -1.5588 -0.6217 -3.0536 -1.7241 -4.1558 -1.1024 -1.1024 -2.597 -1.7224 -4.156 -1.7241Zm-1.4888 9.7262 -15.12 11.7599c-0.2949 0.2293 -0.6576 0.3537 -1.0311 0.3537 -0.3735 0 -0.7363 -0.1244 -1.0312 -0.3537L7.8489 15.2462c-0.1777 -0.1343 -0.3268 -0.3023 -0.439 -0.4946 -0.1121 -0.1923 -0.1848 -0.4051 -0.214 -0.6257 -0.0292 -0.2207 -0.0143 -0.445 0.0439 -0.66 0.0583 -0.2148 0.1586 -0.4158 0.2952 -0.5916 0.1367 -0.1758 0.3069 -0.3225 0.5008 -0.432 0.1938 -0.1094 0.4075 -0.1792 0.6287 -0.2053 0.2209 -0.0259 0.445 -0.0079 0.659 0.0532 0.2141 0.0614 0.4138 0.1645 0.5876 0.3037L24 23.5517l14.0889 -10.9578c0.3523 -0.2661 0.7951 -0.3827 1.2328 -0.3249 0.4376 0.058 0.835 0.2858 1.1058 0.6342 0.2711 0.3486 0.394 0.7897 0.3423 1.2282 -0.0519 0.4384 -0.274 0.8389 -0.6187 1.1148Z" stroke-width="1"></path>
+                    <a class="social-link" href="mailto:sumangvex@gmail.com" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+                            <path d="M41.6399 5.52H6.36c-1.559 0.0017-3.0536 0.6217-4.1559 1.7241C1.1017 8.3463 0.4817 9.8411 0.48 11.3999v25.2c0.0017 1.559 0.6217 3.0536 1.7241 4.156C3.3064 41.8583 4.801 42.4783 6.36 42.48h35.2799c1.559-0.0017 3.0536-0.6217 4.156-1.7241 1.1024-1.1024 1.7224-2.597 1.7241-4.156v-25.2c-0.0017-1.5588-0.6217-3.0536-1.7241-4.1558-1.1024-1.1024-2.597-1.7224-4.156-1.7241Zm-1.4888 9.7262-15.12 11.7599c-0.2949 0.2293-0.6576 0.3537-1.0311 0.3537-0.3735 0-0.7363-0.1244-1.0312-0.3537L7.8489 15.2462c-0.1777-0.1343-0.3268-0.3023-0.439-0.4946-0.1121-0.1923-0.1848-0.4051-0.214-0.6257-0.0292-0.2207-0.0143-0.445 0.0439-0.66 0.0583-0.2148 0.1586-0.4158 0.2952-0.5916 0.1367-0.1758 0.3069-0.3225 0.5008-0.432 0.1938-0.1094 0.4075-0.1792 0.6287-0.2053 0.2209-0.0259 0.445-0.0079 0.659 0.0532 0.2141 0.0614 0.4138 0.1645 0.5876 0.3037L24 23.5517l14.0889-10.9578c0.3523-0.2661 0.7951-0.3827 1.2328-0.3249 0.4376 0.058 0.835 0.2858 1.1058 0.6342 0.2711 0.3486 0.394 0.7897 0.3423 1.2282-0.0519 0.4384-0.274 0.8389-0.6187 1.1148Z"/>
                         </svg>
                     </a>
                 </nav>
             </article>
 
             <figure class="hero-image">
-                <svg viewBox="0 0 100 100">
-                    <!-- Outer line -->
-                    <circle
-                        class="line outer"
-                        cx="50"
-                        cy="50"
-                        r="47" />
-
-                    <!-- Inner line -->
-                    <circle
-                        class="line inner"
-                        cx="50"
-                        cy="50"
-                        r="43" />
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="line outer" cx="50" cy="50" r="47" />
+                    <circle class="line inner" cx="50" cy="50" r="43" />
                 </svg>
-
-                <img src="assets/images/visuals/profile.png" data-hover-src="assets/images/visuals/profile-hover.png" alt="Portrait of Me (:p)">
+                <img src="assets/images/visuals/profile.png" data-hover-src="assets/images/visuals/profile-hover.png" alt="Portrait of Vex Ivan Sumang">
             </figure>
         </section>
-        <div class="divider">
+
+        <div class="divider" aria-hidden="true">
             <div class="custom-shape-divider-bottom-1783996386">
                 <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
                     <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
@@ -130,175 +120,391 @@
                 </svg>
             </div>
         </div>
+
+        <!-- About -->
+        <section id="about" class="about" aria-labelledby="about-title">
+            <h2 id="about-title" class="section-title">About</h2>
+            <p class="section-subtitle">Full-stack developer and competitive programmer building practical software from campus navigation systems to disaster-response platforms.</p>
+
+            <div class="about-grid">
+                <article class="about-intro">
+                    <p>I am a Computer Science student at Batangas State University, graduating July 2026 with Cum Laude honors. I combine strong algorithmic problem-solving with hands-on full-stack development across web, systems, and embedded projects.</p>
+                    <p>From optimizing GeoJSON map queries during my OJT to leading MERN stack capstone projects, I focus on writing reliable software that solves real problems.</p>
+                    <div class="about-highlights">
+                        <span class="highlight-badge">Cum Laude</span>
+                        <span class="highlight-badge">Dean's Lister</span>
+                        <span class="highlight-badge">400BadRequest CTF</span>
+                    </div>
+                </article>
+
+                <article class="education-card">
+                    <h3>Education</h3>
+                    <p class="institution">Batangas State University</p>
+                    <p class="meta">Bachelor of Science in Computer Science · July 2026</p>
+                    <ul>
+                        <li>Cum Laude — July 2026 Graduate</li>
+                        <li>Dean's Lister — AY 2022–2023, 2023–2024, 2024–2025, 2025–2026</li>
+                        <li>Member, 400BadRequest — Former #1 ranked CTF team in the Philippines on CTFtime</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills" class="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title" class="section-title">Skills</h2>
+
+            <div class="skills-grid">
+                <article class="skill-group">
+                    <h3>Languages</h3>
+                    <ul class="tag-list">
+                        <li><span class="tag">Python</span></li>
+                        <li><span class="tag">C++</span></li>
+                        <li><span class="tag">JavaScript</span></li>
+                        <li><span class="tag">C#</span></li>
+                    </ul>
+                </article>
+
+                <article class="skill-group">
+                    <h3>Frameworks &amp; Stack</h3>
+                    <ul class="tag-list">
+                        <li><span class="tag">MERN Stack</span></li>
+                        <li><span class="tag">MySQL</span></li>
+                        <li><span class="tag">GeoJSON</span></li>
+                        <li><span class="tag">Arduino</span></li>
+                    </ul>
+                </article>
+
+                <article class="skill-group">
+                    <h3>Focus Areas</h3>
+                    <ul class="tag-list">
+                        <li><span class="tag">Full-Stack Development</span></li>
+                        <li><span class="tag">Competitive Programming</span></li>
+                        <li><span class="tag">Systems Debugging</span></li>
+                        <li><span class="tag">Reverse Engineering</span></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="experience" aria-labelledby="experience-title">
+            <h2 id="experience-title" class="section-title">Experience</h2>
+
+            <div class="experience-list">
+                <article class="experience-card">
+                    <h3>Fullstack Software Developer — OJT</h3>
+                    <p class="company">BatStateU ACTION Center</p>
+                    <p class="meta">Batangas City · June 2025 – July 2025</p>
+                    <ul>
+                        <li>Developed and optimized full-stack features for the ACIS BatStateU Guide disaster-information platform displaying GeoJSON-based data on calamities, disasters, and geographic locations across Batangas.</li>
+                        <li>Implemented performance optimizations in frontend and backend systems, improving responsiveness and scalability of map-based data queries.</li>
+                        <li>Debugged and resolved critical system issues as the primary project debugger, ensuring stable functionality across the application stack.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section id="achievements" class="achievements" aria-labelledby="achievements-title">
+            <h2 id="achievements-title" class="section-title achievements-title">Achievements</h2>
+
+            <div class="achievement-container">
+                <article class="card">
+                    <h4 class="card-badge">Champion</h4>
+                    <div class="card-img" style="background-image: url('assets/images/achievements/Databiz2024/3.jpg');" role="img" aria-label="DATABIZ 2024 Programming Competition"></div>
+                    <h3>DATABIZ 2024 Programming Competition</h3>
+                    <p>Secured 1st Place in the DATABIZ 2024 Programming Competition as part of Team VVCO, representing the College of Informatics and Computing Sciences of Batangas State University. Solved algorithmic and programming challenges under strict time constraints.</p>
+                </article>
+
+                <article class="card">
+                    <h4 class="card-badge">Champion</h4>
+                    <div class="card-img" style="background-image: url('assets/images/achievements/InnoVission2023/3.jpg');" role="img" aria-label="InnoVision 2023 Infomercial Competition"></div>
+                    <h3>InnoVision 2023 — Infomercial</h3>
+                    <p>Won 1st Place in the university-wide InfoMercial Competition with SpotMap, a C++-based campus navigation system. Contributed as one of three software developers on design, development, and technical presentation.</p>
+                </article>
+
+                <article class="card card--text-only">
+                    <h4 class="card-badge">#1 Ranking</h4>
+                    <div class="card-img" data-icon="🏴" role="img" aria-label="CTF team ranking"></div>
+                    <h3>400BadRequest — CTFtime Philippines</h3>
+                    <p>Member of 400BadRequest, formerly the #1 ranked Capture the Flag team in the Philippines on CTFtime. Also placed Rank 29 at V1T CTF 2025, competing in cybersecurity and reverse engineering challenges.</p>
+                </article>
+
+                <article class="card">
+                    <h4 class="card-badge">1st Runner Up</h4>
+                    <div class="card-img" style="background-image: url('assets/images/achievements/CodeWars2026/1.jpg');" role="img" aria-label="Code Wars 2026"></div>
+                    <h3>CODE WARS 2026</h3>
+                    <p>Earned 1st Runner Up at UPLB COSS Code Wars 2026. Solved algorithmic problems through multiple rounds of increasing difficulty under strict time limits and a unique scoring system.</p>
+                </article>
+
+                <article class="card">
+                    <h4 class="card-badge">Grand Finalist</h4>
+                    <div class="card-img" style="background-image: url('assets/images/achievements/CodechumNPC2025/1.jpg');" role="img" aria-label="CodeChum NPC 2025"></div>
+                    <h3>CodeChum National Programming Challenge 2025</h3>
+                    <p>Represented Batangas State University among teams from 64 universities nationwide. Achieved 1st Runner Up in the Group Stage Finals, solving challenging algorithmic problems under competitive pressure.</p>
+                </article>
+
+                <article class="card">
+                    <h4 class="card-badge">Finalist</h4>
+                    <div class="card-img" style="background-image: url('assets/images/achievements/Algolympics/1.jpg');" role="img" aria-label="Algolympics 2026"></div>
+                    <h3>ALGOLYMPICS 2026: DISPATCH</h3>
+                    <p>Competed in one of the Philippines' premier intercollegiate programming competitions organized by the ACM UP Diliman Student Chapter, solving advanced algorithmic problems in the elimination round.</p>
+                </article>
+
+                <article class="card">
+                    <h4 class="card-badge">2nd Runner Up</h4>
+                    <div class="card-img" style="background-image: url('assets/images/achievements/Technofusion2026/1.jpg');" role="img" aria-label="Technofusion 2026"></div>
+                    <h3>Technofusion 2026 Programming Challenge</h3>
+                    <p>Earned 2nd Runner-Up among 23 participants from the College of Informatics and Computing Sciences, demonstrating proficiency in algorithms, logical reasoning, and efficient coding.</p>
+                </article>
+            </div>
+
+            <div class="divider" aria-hidden="true">
+                <div class="custom-shape-divider-bottom-1783996386">
+                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+                        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+                        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+                    </svg>
+                </div>
+                <div class="custom-shape-divider-top-1783996415">
+                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+                        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+                        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section id="certifications" class="certifications" aria-labelledby="certifications-title">
+            <h2 id="certifications-title" class="section-title">Certifications</h2>
+
+            <div class="cert-grid">
+                <article class="cert-card">
+                    <div class="cert-icon" aria-hidden="true">AWS</div>
+                    <div>
+                        <h3>AWS Academy Machine Learning Foundations</h3>
+                        <p>Training Badge · December 2025</p>
+                    </div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-icon" aria-hidden="true">CIS</div>
+                    <div>
+                        <h3>Cisco CCNAv7: Introduction to Networks</h3>
+                        <p>Cisco Networking Academy · January 2024</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title" class="section-title">Projects</h2>
+            <p class="section-subtitle">Academic and professional software spanning full-stack web, systems programming, and embedded hardware.</p>
+
+            <div class="project-carousel">
+                <button type="button" class="project-scroll-btn project-scroll-btn--prev" aria-label="Scroll projects left" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="project-container" tabindex="0" aria-label="Project carousel">
+                    <article class="project-card">
+                        <h3>Guide</h3>
+                        <ul class="project-tags">
+                            <li><span class="tag">GeoJSON</span></li>
+                            <li><span class="tag">Full-Stack</span></li>
+                            <li><span class="tag">Maps</span></li>
+                        </ul>
+                        <img class="project-visual" src="assets/images/projects/Guide.png" alt="Guide disaster information platform screenshot">
+                        <p>Full-stack disaster information platform for ACIS BatStateU that visualizes GeoJSON-based calamity and geographic data across Batangas. Optimized location-based queries and served as primary debugger for frontend and backend stability.</p>
+                    </article>
+
+                    <article class="project-card">
+                        <h3>SpotMap</h3>
+                        <ul class="project-tags">
+                            <li><span class="tag">C++</span></li>
+                            <li><span class="tag">Navigation</span></li>
+                        </ul>
+                        <img class="project-visual project-visual--cover" src="assets/images/achievements/InnoVission2023/3.jpg" alt="SpotMap campus navigation system at InnoVision 2023">
+                        <p>C++ campus navigation system that helps users navigate the university efficiently. Won 1st Place at InnoVision 2023 Infomercial Competition. Backend-focused full-stack developer on a team of three.</p>
+                    </article>
+
+                    <article class="project-card">
+                        <h3>DeTechs</h3>
+                        <ul class="project-tags">
+                            <li><span class="tag">C#</span></li>
+                            <li><span class="tag">C++</span></li>
+                            <li><span class="tag">Arduino</span></li>
+                        </ul>
+                        <div class="project-placeholder" aria-label="DeTechs disaster detection system">DeTechs</div>
+                        <p>Disaster detection system with C# UI, C++ communication modules, and Arduino sensor integration. Served as Project Manager, Hardware Developer, and Backend Developer for the full system stack.</p>
+                    </article>
+
+                    <article class="project-card">
+                        <h3>MediCo</h3>
+                        <ul class="project-tags">
+                            <li><span class="tag">MERN</span></li>
+                            <li><span class="tag">Education</span></li>
+                        </ul>
+                        <img class="project-visual" src="assets/images/projects/MediCo.png" alt="MediCo learning platform screenshot">
+                        <p>MERN stack educational platform providing personalized medical learning spaces, spaced-repetition flashcards, class management, and social collaboration features for medical students.</p>
+                    </article>
+
+                    <article class="project-card">
+                        <h3>TapSitLog</h3>
+                        <ul class="project-tags">
+                            <li><span class="tag">MERN</span></li>
+                            <li><span class="tag">QR Ordering</span></li>
+                        </ul>
+                        <img class="project-visual" src="assets/images/projects/TapSitLog.png" alt="TapSitLog restaurant ordering system screenshot">
+                        <p>QR code-based restaurant ordering system enabling real-time digital ordering and contactless service. Project Manager and Full-Stack Developer focused on reducing order errors and improving service efficiency.</p>
+                    </article>
+                </div>
+
+                <button type="button" class="project-scroll-btn project-scroll-btn--next" aria-label="Scroll projects right">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Personal / Interests -->
+        <section id="personal" class="interests" aria-labelledby="interests-title">
+            <h2 id="interests-title" class="section-title">Interests</h2>
+            <p class="section-subtitle">What drives me beyond the classroom and the compiler.</p>
+
+            <div class="interests-grid">
+                <article class="interest-item">
+                    <span aria-hidden="true">⚡</span>
+                    <h3>Competitive Programming</h3>
+                </article>
+                <article class="interest-item">
+                    <span aria-hidden="true">💻</span>
+                    <h3>Software Development</h3>
+                </article>
+                <article class="interest-item">
+                    <span aria-hidden="true">🔍</span>
+                    <h3>Reverse Engineering</h3>
+                </article>
+                <article class="interest-item">
+                    <span aria-hidden="true">🏴</span>
+                    <h3>Capture the Flag</h3>
+                </article>
+            </div>
+        </section>
     </main>
 
-    <!-- End of Welcome Frame -->
-
-    
-
-    <!-- Achievements -->
-
-    <section class="achievements">
-        <h1 class="achievements-title">Achievements</h1>
-        <div class="achievement-container">
-            <div class="card">
-                <h1>Champion</h1>
-                <div class="card-img" style="background-image: url('/assets/images/achievements/InnoVission2023/3.jpg');" role="img" aria-label="InnoVission Infomercial Champion"></div>
-                <h3>InfoMercial Competition 2024</h3>
-                <p>Won 1st Place in the university-wide InfoMercial Competition, competing against entries from all college departments. Our team presented SpotMap, a C++-based campus navigation system designed to help users navigate the university efficiently. As one of the three software developers, I contributed to the design and development of the application while collaborating on its technical implementation and presentation.</p>
-            </div>
-
-            <div class="card">
-                <h1>Champion</h1>
-                <div class="card-img" style="background-image: url('/assets/images/achievements/Databiz2024/3.jpg');" role="img" aria-label="Databiz Programming Challenge Champion"></div>
-                <h3>DATABIZ 2024 Programming Competition</h3>
-                <p>Secured 1st Place in the DATABIZ 2024 Programming Competition as part of Team VVCO, representing the College of Informatics and Computing Sciences of Batangas State University. Together with my teammates, we solved algorithmic and programming challenges under strict time constraints, demonstrating strong problem-solving, teamwork, and competitive programming skills.</p>    
-            </div>
-
-            <div class="card">
-                <h1>Grand Finalist</h1>
-                <div class="card-img" style="background-image: url('/assets/images/achievements/CodechumNPC2025/1.jpg');" role="img" aria-label="CodeChum NPC 2025 Grand Finalist"></div>
-                <h3>CodeChum National Programming Challenge 2025</h3>
-                <p>Represented Batangas State University in the CodeChum National Programming Challenge 2025, competing alongside teams from 64 universities and colleges nationwide. The competition featured challenging algorithmic problems that tested analytical thinking, coding efficiency, and collaboration in a highly competitive environment.</p>    
-            </div>
-
-            <div class="card">
-                <h1>Grand Finalist</h1>
-                <div class="card-img" style="background-image: url('/assets/images/achievements/Algolympics/1.jpg');" role="img" aria-label="Algolympics: Dispatch 2026 Grand Finalist"></div>
-                <h3>ALGOLYMPICS 2026: DISPATCH</h3>
-                <p>Competed in ALGOLYMPICS 2026, one of the Philippines' premier intercollegiate programming competitions organized by the ACM UP Diliman Student Chapter. Worked with a team to solve advanced algorithmic problems during the elimination round, strengthening my experience in competitive programming, optimization, and collaborative problem solving.</p>    
-            </div>
-
-            <div class="card">
-                <h1>First Runner Up</h1>
-                <div class="card-img" style="background-image: url('/assets/images/achievements/CodeWars2026/1.jpg');" role="img" aria-label="CodeWars 2026 1st Runner Up"></div>
-                <h3>CODE WARS 2026</h3>
-                <p>Participated in CODE WARS 2026, a programming competition that challenged participants through multiple rounds of increasing difficulty under strict time limits. Solved algorithmic problems using efficient coding techniques while adapting strategies throughout the competition's unique scoring and power-up system.</p>    
-            </div>
-
-            <div class="card">
-                <h1>Second Runner Up</h1>
-                <div class="card-img" style="background-image: url('/assets/images/achievements/Technofusion2026/1.jpg');" role="img" aria-label="Technofusion Programming Challenge 2026 2nd Runner Up"></div>
-                <h3>Technofusion 2026 Programming Challenge</h3>
-                <p>Earned 2nd Runner-Up in the Technofusion 2026 Programming Challenge, competing against 23 participants from the College of Informatics and Computing Sciences. Solved complex programming problems under time pressure, demonstrating proficiency in algorithms, logical reasoning, and efficient coding.</p>    
-            </div>
-        </div>
-        <div class="divider">
-            <div class="custom-shape-divider-bottom-1783996386">
-                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                    <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
-                    <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
-                    <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
-                </svg>
-            </div>
-            <div class="custom-shape-divider-top-1783996415">
-                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                    <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
-                    <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
-                    <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
-                </svg>
-            </div>
-        </div>
-    </section>
- 
-    <!--End of Achievements -->
-
-    <!-- Projects -->
-
-    <section class="projects">
-        <h1>Projects</h1>
-        <div class="project-carousel">
-            <button type="button" class="project-scroll-btn project-scroll-btn--prev" aria-label="Scroll projects left" disabled>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-            <div class="project-container" tabindex="0" aria-label="Project carousel">
-                <article class="project-card">
-               <h3>Tapsitlog</h3>
-                <img src="/assets/images/projects/TapSitLog.png" alt="Project Placeholder">
-                <p>TapSitLog is a QR code-based restaurant ordering system designed to enhance the dining experience and improve operational efficiency. It enables real-time digital ordering, supports contactless service, and provides restaurant staff with management tools to streamline service and reduce errors. </p>    
-            </article>
-            <article class="project-card">
-               <h3>Medico</h3>
-                <img src="/assets/images/projects/MediCo.png" alt="Project Placeholder">
-                <p>MediCo is a full-stack learning platform designed to help medical students stay organized, improve knowledge retention, and collaborate effectively. It centralizes essential academic tools including spaced-repetition flashcards, class management, calendars, task tracking, and community discussions into a single platform, providing a more efficient and connected learning experience.</p>
-            </article>
-            <article class="project-card">
-               <h3>Guide</h3>
-                <img src="/assets/images/projects/Guide.png" alt="Project Placeholder">
-                <p>Guide is a full-stack disaster information platform developed for ACIS BatStateU that visualizes GeoJSON-based calamity and geographic data across Batangas through an interactive map interface. I developed and optimized features across the frontend and backend, improved the performance of location-based data queries, and served as the primary debugger to ensure the application's stability and reliability.</p>
-            </article>
-            <article class="project-card">
-               <h3>Dino Run PVP</h3>
-                <img src="/assets/images/projects/Dino Game.png" alt="Project Placeholder">
-                <p>Dino Game is a local multiplayer PvP game built with Python that challenges players through fast-paced, skill-based combat requiring quick reflexes and strategic decision-making. The game features responsive controls, customizable key bindings, and is continuously being improved with new mechanics and gameplay enhancements.</p>
-            </article>
-            </div>
-            <button type="button" class="project-scroll-btn project-scroll-btn--next" aria-label="Scroll projects right">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </button>
-        </div>
-    </section>
-
-    <!-- End of Projects -->
-
-    <!-- Footer -->
-     <div class="footer-divider" aria-hidden="true">
+    <!-- Footer / Contact -->
+    <div class="footer-divider" aria-hidden="true">
         <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
             <path d="M0,50 C240,90 480,10 720,50 C960,90 1200,10 1440,50 V100 H0 Z"></path>
         </svg>
     </div>
-    <footer class="footer-wave" role="contentinfo">
+
+    <footer id="contact" class="footer-wave" role="contentinfo">
         <div class="footer-container">
-            <article>
-                <h2>Let's create something meaningful.</h2>
-                <p>I'm open to software engineering opportunities, freelance work, and collaborations. If you think we'd be a good fit, let's connect.</p>
-                <button>Message Me</button>
+            <article class="contact-section">
+                <div class="contact-section__content">
+                    <h2>Let's create something meaningful.</h2>
+                    <p>I'm open to software engineering opportunities, freelance work, and collaborations. Based in Tanauan City, Batangas — available for remote and on-site roles.</p>
+
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="contact-form__field">
+                            <label class="contact-form__label" for="contact-email">Your email</label>
+                            <input
+                                class="contact-form__input"
+                                type="email"
+                                id="contact-email"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="you@example.com"
+                                required
+                            >
+                            <p class="contact-form__note">I promise I won't spam</p>
+                        </div>
+
+                        <div class="contact-form__field">
+                            <label class="contact-form__label" for="contact-message">Message</label>
+                            <textarea
+                                class="contact-form__textarea"
+                                id="contact-message"
+                                name="message"
+                                rows="5"
+                                placeholder="Tell me about your project, opportunity, or just say hi…"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="contact-form__actions">
+                            <button type="submit" class="btn btn--dark contact-form__submit">Send Message</button>
+                            <button
+                                type="button"
+                                class="btn btn--dark contact-form__copy"
+                                id="copy-gmail-btn"
+                                data-email="sumangvex@gmail.com"
+                                aria-live="polite"
+                            >Copy my Gmail</button>
+                        </div>
+                        <p class="contact-form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
+                    </form>
+
+                    <div class="contact-details">
+                        <span>sumangvex@gmail.com</span>
+                        <span>+63 994 812 0276</span>
+                        <span>Tanauan City, Batangas, Philippines</span>
+                    </div>
+                </div>
             </article>
+
             <div class="footer-links">
                 <h3>Vex</h3>
                 <nav class="footer-socials" aria-label="Social links">
-                    <button class="cv-button" href="assets/images/visuals/CV.pdf" target="_blank" rel="noopener noreferrer">
-                        View CV
-                    </button>
+                    <a class="btn btn--dark" href="assets/images/visuals/CV.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
 
-                    <a href="https://www.facebook.com/vex.sumang/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="#1E1E1E" class="bi bi-facebook" viewBox="0 0 16 16" id="Facebook--Streamline-Bootstrap" height="16" width="16">
-                            <path d="M16 8.049c0 -4.446 -3.582 -8.05 -8 -8.05C3.58 0 -0.002 3.603 -0.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0 -2.017 1.195 -3.131 3.022 -3.131 0.876 0 1.791 0.157 1.791 0.157v1.98h-1.009c-0.993 0 -1.303 0.621 -1.303 1.258v1.51h2.218l-0.354 2.326H9.25V16c3.824 -0.604 6.75 -3.934 6.75 -7.951" stroke-width="1"></path>
+                    <a class="social-link" href="https://github.com/Xevastian" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59 0.4 0.07 0.55-0.17 0.55-0.38 0-0.19-0.01-0.82-0.01-1.49-2.01 0.37-2.53-0.49-2.69-0.94-0.09-0.23-0.48-0.94-0.82-1.13-0.28-0.15-0.68-0.52-0.01-0.53 0.63-0.01 1.08 0.58 1.23 0.82 0.72 1.21 1.87 0.87 2.33 0.66 0.07-0.52 0.28-0.87 0.51-1.07-1.78-0.2-3.64-0.89-3.64-3.95 0-0.87 0.31-1.59 0.82-2.15-0.08-0.2-0.36-1.02 0.08-2.12 0 0 0.67-0.21 2.2 0.82 0.64-0.18 1.32-0.27 2-0.27s1.36 0.09 2 0.27c1.53-1.04 2.2-0.82 2.2-0.82 0.44 1.1 0.16 1.92 0.08 2.12 0.51 0.56 0.82 1.27 0.82 2.15 0 3.07-1.87 3.75-3.65 3.95 0.29 0.25 0.54 0.73 0.54 1.48 0 1.07-0.01 1.93-0.01 2.2 0 0.21 0.15 0.46 0.55 0.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
                         </svg>
                     </a>
 
-                    <a href="https://github.com/Xevastian" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="#1E1E1E" class="bi bi-github" viewBox="0 0 16 16" id="Github--Streamline-Bootstrap" height="16" width="16">
-                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59 0.4 0.07 0.55 -0.17 0.55 -0.38 0 -0.19 -0.01 -0.82 -0.01 -1.49 -2.01 0.37 -2.53 -0.49 -2.69 -0.94 -0.09 -0.23 -0.48 -0.94 -0.82 -1.13 -0.28 -0.15 -0.68 -0.52 -0.01 -0.53 0.63 -0.01 1.08 0.58 1.23 0.82 0.72 1.21 1.87 0.87 2.33 0.66 0.07 -0.52 0.28 -0.87 0.51 -1.07 -1.78 -0.2 -3.64 -0.89 -3.64 -3.95 0 -0.87 0.31 -1.59 0.82 -2.15 -0.08 -0.2 -0.36 -1.02 0.08 -2.12 0 0 0.67 -0.21 2.2 0.82 0.64 -0.18 1.32 -0.27 2 -0.27s1.36 0.09 2 0.27c1.53 -1.04 2.2 -0.82 2.2 -0.82 0.44 1.1 0.16 1.92 0.08 2.12 0.51 0.56 0.82 1.27 0.82 2.15 0 3.07 -1.87 3.75 -3.65 3.95 0.29 0.25 0.54 0.73 0.54 1.48 0 1.07 -0.01 1.93 -0.01 2.2 0 0.21 0.15 0.46 0.55 0.38A8.01 8.01 0 0 0 16 8c0 -4.42 -3.58 -8 -8 -8" stroke-width="1"></path>
+                    <a class="social-link" href="https://leetcode.com/u/NotVex/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.265 5.265 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362c.117.751.348 1.477.684 2.149l1.527 3.01c.238.475.509.926.808 1.35l3.184 4.169a1.374 1.374 0 0 0 2.198 0l3.184-4.169c.3-.424.57-.875.808-1.35l1.527-3.01a5.495 5.495 0 0 0 .684-2.149 5.527 5.527 0 0 0 .062-2.362 5.35 5.35 0 0 0-.125-.513 5.265 5.265 0 0 0-1.209-2.104l-3.854-4.126L14.444.438A1.374 1.374 0 0 0 13.483 0z"/>
                         </svg>
                     </a>
 
-                    <a href="https://www.linkedin.com/in/vex-ivan-sumang-a73778332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="Logmein-Logo-1--Streamline-Logos" height="24" width="24">
-                            <path fill="#1E1E1E" fill-rule="evenodd" d="M23 12c0 6.075 -4.925 11 -11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11ZM6.25 17.5v-12h2.5v12h-2.5Zm7 -8.71a4 4 0 0 1 5.5 3.71v5h-2.5v-5a1.5 1.5 0 0 0 -3 0v5h-2.5v-9h2.5v0.29Z" clip-rule="evenodd" stroke-width="1"></path>
+                    <a class="social-link" href="https://www.linkedin.com/in/vex-ivan-sumang-a73778332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M23 12c0 6.075-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11ZM6.25 17.5v-12h2.5v12h-2.5Zm7-8.71a4 4 0 0 1 5.5 3.71v5h-2.5v-5a1.5 1.5 0 0 0-3 0v5h-2.5v-9h2.5v0.29Z" clip-rule="evenodd"/>
                         </svg>
                     </a>
 
-                    <a href="mailto:sumangvex@gmail.com" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" id="Mail--Streamline-Ionic-Filled" height="48" width="48">
-                            <path fill="#1E1E1E" d="M41.6399 5.52H6.36c-1.559 0.0017 -3.0536 0.6217 -4.1559 1.7241C1.1017 8.3463 0.4817 9.8411 0.48 11.3999v25.2c0.0017 1.559 0.6217 3.0536 1.7241 4.156C3.3064 41.8583 4.801 42.4783 6.36 42.48h35.2799c1.559 -0.0017 3.0536 -0.6217 4.156 -1.7241 1.1024 -1.1024 1.7224 -2.597 1.7241 -4.156v-25.2c-0.0017 -1.5588 -0.6217 -3.0536 -1.7241 -4.1558 -1.1024 -1.1024 -2.597 -1.7224 -4.156 -1.7241Zm-1.4888 9.7262 -15.12 11.7599c-0.2949 0.2293 -0.6576 0.3537 -1.0311 0.3537 -0.3735 0 -0.7363 -0.1244 -1.0312 -0.3537L7.8489 15.2462c-0.1777 -0.1343 -0.3268 -0.3023 -0.439 -0.4946 -0.1121 -0.1923 -0.1848 -0.4051 -0.214 -0.6257 -0.0292 -0.2207 -0.0143 -0.445 0.0439 -0.66 0.0583 -0.2148 0.1586 -0.4158 0.2952 -0.5916 0.1367 -0.1758 0.3069 -0.3225 0.5008 -0.432 0.1938 -0.1094 0.4075 -0.1792 0.6287 -0.2053 0.2209 -0.0259 0.445 -0.0079 0.659 0.0532 0.2141 0.0614 0.4138 0.1645 0.5876 0.3037L24 23.5517l14.0889 -10.9578c0.3523 -0.2661 0.7951 -0.3827 1.2328 -0.3249 0.4376 0.058 0.835 0.2858 1.1058 0.6342 0.2711 0.3486 0.394 0.7897 0.3423 1.2282 -0.0519 0.4384 -0.274 0.8389 -0.6187 1.1148Z" stroke-width="1"></path>
+                    <a class="social-link" href="mailto:sumangvex@gmail.com" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
+                            <path d="M41.6399 5.52H6.36c-1.559 0.0017-3.0536 0.6217-4.1559 1.7241C1.1017 8.3463 0.4817 9.8411 0.48 11.3999v25.2c0.0017 1.559 0.6217 3.0536 1.7241 4.156C3.3064 41.8583 4.801 42.4783 6.36 42.48h35.2799c1.559-0.0017 3.0536-0.6217 4.156-1.7241 1.1024-1.1024 1.7224-2.597 1.7241-4.156v-25.2c-0.0017-1.5588-0.6217-3.0536-1.7241-4.1558-1.1024-1.1024-2.597-1.7224-4.156-1.7241Zm-1.4888 9.7262-15.12 11.7599c-0.2949 0.2293-0.6576 0.3537-1.0311 0.3537-0.3735 0-0.7363-0.1244-1.0312-0.3537L7.8489 15.2462c-0.1777-0.1343-0.3268-0.3023-0.439-0.4946-0.1121-0.1923-0.1848-0.4051-0.214-0.6257-0.0292-0.2207-0.0143-0.445 0.0439-0.66 0.0583-0.2148 0.1586-0.4158 0.2952-0.5916 0.1367-0.1758 0.3069-0.3225 0.5008-0.432 0.1938-0.1094 0.4075-0.1792 0.6287-0.2053 0.2209-0.0259 0.445-0.0079 0.659 0.0532 0.2141 0.0614 0.4138 0.1645 0.5876 0.3037L24 23.5517l14.0889-10.9578c0.3523-0.2661 0.7951-0.3827 1.2328-0.3249 0.4376 0.058 0.835 0.2858 1.1058 0.6342 0.2711 0.3486 0.394 0.7897 0.3423 1.2282-0.0519 0.4384-0.274 0.8389-0.6187 1.1148Z"/>
                         </svg>
                     </a>
                 </nav>
             </div>
+
             <div class="footer-wave__bottom">
                 <hr class="footer-line">
-                <p class="footer-wave__copyright">All Rights Reserved &copy;2026</p>
+                <p class="footer-wave__copyright">All Rights Reserved &copy; 2026 Vex Ivan Sumang</p>
             </div>
         </div>
     </footer>
-    
+
+    <script src="js/main.js"></script>
     <script src="js/index-main.js"></script>
     <script src="js/index-achievement.js"></script>
     <script src="js/index-project.js"></script>
+    <script src="js/index-contact.js"></script>
 </body>
 </html>

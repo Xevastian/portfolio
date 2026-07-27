@@ -21,7 +21,7 @@
 }
 
 .custom-shape-divider-bottom-1783996386 .shape-fill {
-    fill: var(--night-white);
+    fill: var(--divider-fill);
 }
 
 .custom-shape-divider-top-1783996415 {
@@ -42,7 +42,7 @@
 }
 
 .custom-shape-divider-top-1783996415 .shape-fill {
-    fill: var(--night-white);
+    fill: var(--divider-fill);
 }
 
 /* Tablet */

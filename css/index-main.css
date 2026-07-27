@@ -1,4 +1,4 @@
-main section {
+.hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -7,11 +7,7 @@ main section {
     padding: 2rem var(--section-padding-x);
 }
 
-main{
-    margin-bottom: clamp(6rem, 12vw, 16rem);
-}
-
-article {
+.hero-content {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -20,21 +16,12 @@ article {
     gap: 0;
 }
 
-.hero {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem 0 0 0;
-    
-}
-
 .greeting {
     margin: 0;
     font-family: var(--font-title);
     font-size: clamp(0.46rem, 2.75vw, 2.75rem);
     font-weight: 300;
-    color: var(--night-white);
+    color: var(--text-primary);
     line-height: 0.75;
     opacity: 0;
     letter-spacing: 1px;
@@ -47,21 +34,31 @@ article {
     font-weight: 300;
     line-height: 0.9;
     letter-spacing: 1px;
-    color: var(--light-orange);
+    color: var(--accent);
     margin: 0;
     opacity: 0;
     animation: fadeInUp 0.8s ease-out 0.4s forwards;
 }
 
 .tags {
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 0.35rem 0;
     max-width: 38rem;
     font-family: var(--font-body);
     font-size: clamp(0.6rem, 1.2vw, 1.2rem);
     line-height: 1.6;
-    color: var(--night-grey);
+    color: var(--text-secondary);
     opacity: 0;
     animation: fadeInUp 0.8s ease-out 0.6s forwards;
+}
+
+.hero-subtitle {
+    margin: 0 0 0.75rem 0;
+    max-width: 38rem;
+    font-size: clamp(0.55rem, 1vw, 1rem);
+    line-height: 1.5;
+    color: var(--accent-secondary);
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.7s forwards;
 }
 
 
@@ -77,10 +74,10 @@ article {
 
 .socials button {
     font-family: var(--font-body);
-    color: var(--light-orange);
+    color: var(--accent);
     font-size: clamp(0.6rem, 1.2vw, 1.2rem);
     background: transparent;
-    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--light-orange);
+    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--accent);
     border-radius: 25px;
     box-sizing: border-box;
     height: var(--social-control-height);
@@ -94,7 +91,7 @@ article {
 }
 
 .socials button:hover {
-    background: var(--light-orange);
+    background: var(--accent);
     color: var(--bg-color);
     transform: scale(1.05);
 }
@@ -108,7 +105,7 @@ article {
     height: var(--social-control-height);
     flex-shrink: 0;
     border-radius: 50%;
-    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--light-orange);
+    border: clamp(0.1rem, 0.2vw, 0.2rem) solid var(--accent);
     padding: clamp(0.35rem, 0.8vw, 0.5rem);
     color: var(--bg-color);
     transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -162,7 +159,7 @@ article {
 
 .hero-image .line {
     fill: none;
-    stroke: var(--light-orange);
+    stroke: var(--accent);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-dasharray: 70 210;
@@ -233,7 +230,7 @@ article {
 
 /* Laptop: cap layout width so scaling stays polished */
 @media (min-width: 1024px) and (max-width: 1440px) {
-    main section {
+    .hero {
         max-width: var(--content-max-width);
         margin-left: auto;
         margin-right: auto;
@@ -244,24 +241,18 @@ article {
     .hero-image {
         max-width: min(480px, 42vw);
     }
-
-    main {
-        margin-bottom: 12rem;
-    }
 }
 
-/* Large desktop: center hero content */
 @media (min-width: 1441px) {
-    main section {
+    .hero {
         max-width: var(--content-max-width);
         margin-left: auto;
         margin-right: auto;
     }
 }
 
-/* Tablet: stack hero vertically */
 @media (max-width: 1023px) {
-    main section {
+    .hero {
         flex-direction: column;
         text-align: center;
         min-height: auto;
@@ -269,7 +260,7 @@ article {
         gap: 2.5rem;
     }
 
-    main section article {
+    .hero-content {
         align-items: center;
     }
 
@@ -277,20 +268,13 @@ article {
         max-width: min(420px, 75vw);
     }
 
-    main {
-        margin-bottom: clamp(8rem, 14vw, 12rem);
-    }
-
-    .tags {
+    .tags,
+    .hero-subtitle {
         text-align: center;
     }
 }
 
 @media (max-width: 768px) {
-    main {
-        margin-bottom: 8rem;
-    }
-
     .hero-image {
         max-width: min(340px, 85vw);
     }
@@ -302,15 +286,10 @@ article {
     }
 }
 
-/* Phone */
 @media (max-width: 600px) {
-    main section {
+    .hero {
         padding: 1.5rem 1rem;
         gap: 1.75rem;
-    }
-
-    main {
-        margin-bottom: 6rem;
     }
 
     .socials {

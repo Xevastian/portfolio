@@ -8,7 +8,7 @@
 .achievements h1{
     font-family: var(--font-title);
     font-size: clamp(1rem, 3vw, 3rem);
-    color: var(--night-white);
+    color: var(--text-primary);
     margin: 0;
 }
 
@@ -22,7 +22,7 @@
 }
 
 .achievement-container .card{
-    border: clamp(0.25rem, 1vw, 0.5rem) solid var(--light-orange);
+    border: clamp(0.25rem, 1vw, 0.5rem) solid var(--card-border);
     display: flex;
     border-radius: clamp(1rem, 2vw, 1.5rem);
     flex-direction: column;
@@ -37,30 +37,27 @@
 }
 
 
-.card h1{
+.card-badge {
     font-family: var(--font-title);
     font-size: clamp(0.75rem, 1.5vw, 1.5rem);
-    color: var(--night-white);
+    color: var(--text-primary);
     margin: 0;
     margin-top: -1.25rem;
-    background-color: var(--light-orange);
+    background-color: var(--accent);
     padding: 0.5rem 1rem;
     border-radius: 1rem;
-
     position: absolute;
     top: 1rem;
     left: 50%;
     transform: translate(-50%, -50%);
-
     white-space: nowrap;
     max-width: calc(100% - 1rem);
     width: max-content;
     text-align: center;
     font-weight: 300;
     letter-spacing: 1px;
-
-    overflow: hidden;          
-    text-overflow: ellipsis;   
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
  .card p{
     font-size: clamp(.5rem, 1vw, 1rem);
@@ -77,7 +74,7 @@
     line-height: 1;
     font-size: clamp(0.85rem, 2vw, 1rem);
     letter-spacing: 1px;
-    color: var(--light-yellow);
+    color: var(--accent-secondary);
 }
 
 .card p{
@@ -121,7 +118,7 @@
         margin: 2rem 1.5rem;
     }
 
-    .card h1 {
+    .card-badge {
         font-size: clamp(0.65rem, 3.5vw, 0.9rem);
         padding: 0.4rem 0.75rem;
         white-space: normal;
