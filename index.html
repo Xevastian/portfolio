@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,9 +18,8 @@
     <link rel="stylesheet" href="css/index-achievements.css">
     <link rel="stylesheet" href="css/index-project.css">
     <link rel="stylesheet" href="css/index-footer.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.svg">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.svg">
-    <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/svg/astronaut.svg">
+    
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -46,12 +45,6 @@
             <a href="#about" data-section="about">Professional</a>
             <a href="#personal" data-section="personal">Personal</a>
             <a href="#contact" data-section="contact">Contact</a>
-            <button type="button" class="header-img theme-toggle" aria-label="Switch to light mode" title="Light mode">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                    <circle class="line" cx="50" cy="50" r="45" />
-                </svg>
-                <img src="assets/svg/moon.svg" alt="">
-            </button>
         </nav>
     </header>
 
@@ -64,20 +57,12 @@
                 <p class="tags">
                     Computer Science Student · Full-Stack Developer · Competitive Programmer
                 </p>
-                <p class="hero-subtitle">B.S. Computer Science, Cum Laude · Dean's Lister · Graduating July 2026</p>
-
                 <nav class="socials" aria-label="Social links">
-                    <a class="btn btn--outline" href="assets/images/visuals/CV.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+                    <button class="btn btn--outline" href="assets/images/visuals/CV.pdf" target="_blank" rel="noopener noreferrer">View Resume</button>
 
                     <a class="social-link" href="https://github.com/Xevastian" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59 0.4 0.07 0.55-0.17 0.55-0.38 0-0.19-0.01-0.82-0.01-1.49-2.01 0.37-2.53-0.49-2.69-0.94-0.09-0.23-0.48-0.94-0.82-1.13-0.28-0.15-0.68-0.52-0.01-0.53 0.63-0.01 1.08 0.58 1.23 0.82 0.72 1.21 1.87 0.87 2.33 0.66 0.07-0.52 0.28-0.87 0.51-1.07-1.78-0.2-3.64-0.89-3.64-3.95 0-0.87 0.31-1.59 0.82-2.15-0.08-0.2-0.36-1.02 0.08-2.12 0 0 0.67-0.21 2.2 0.82 0.64-0.18 1.32-0.27 2-0.27s1.36 0.09 2 0.27c1.53-1.04 2.2-0.82 2.2-0.82 0.44 1.1 0.16 1.92 0.08 2.12 0.51 0.56 0.82 1.27 0.82 2.15 0 3.07-1.87 3.75-3.65 3.95 0.29 0.25 0.54 0.73 0.54 1.48 0 1.07-0.01 1.93-0.01 2.2 0 0.21 0.15 0.46 0.55 0.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-                        </svg>
-                    </a>
-
-                    <a class="social-link" href="https://leetcode.com/u/NotVex/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362c.117.751.348 1.477.684 2.149l1.527 3.01c.238.475.509.926.808 1.35l3.184 4.169a1.374 1.374 0 0 0 2.198 0l3.184-4.169c.3-.424.57-.875.808-1.35l1.527-3.01a5.495 5.495 0 0 0 .684-2.149 5.527 5.527 0 0 0 .062-2.362 5.35 5.35 0 0 0-.125-.513 5.266 5.266 0 0 0-1.209-2.104l-3.854-4.126L14.444.438A1.374 1.374 0 0 0 13.483 0zM9.89 8.511l1.358-1.456 4.752 5.104h-2.476l-3.634-3.648zm5.11 7.489H7.73l2.489-2.521 2.489 2.521h2.392zm1.934-1.456L16.5 13.989l-1.358 1.456-3.634-3.648h2.476l4.05 4.256z"/>
                         </svg>
                     </a>
 
@@ -87,7 +72,7 @@
                         </svg>
                     </a>
 
-                    <a class="social-link" href="mailto:sumangvex@gmail.com" aria-label="Email">
+                    <a class="social-link" href="#contact" aria-label="Email">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
                             <path d="M41.6399 5.52H6.36c-1.559 0.0017-3.0536 0.6217-4.1559 1.7241C1.1017 8.3463 0.4817 9.8411 0.48 11.3999v25.2c0.0017 1.559 0.6217 3.0536 1.7241 4.156C3.3064 41.8583 4.801 42.4783 6.36 42.48h35.2799c1.559-0.0017 3.0536-0.6217 4.156-1.7241 1.1024-1.1024 1.7224-2.597 1.7241-4.156v-25.2c-0.0017-1.5588-0.6217-3.0536-1.7241-4.1558-1.1024-1.1024-2.597-1.7224-4.156-1.7241Zm-1.4888 9.7262-15.12 11.7599c-0.2949 0.2293-0.6576 0.3537-1.0311 0.3537-0.3735 0-0.7363-0.1244-1.0312-0.3537L7.8489 15.2462c-0.1777-0.1343-0.3268-0.3023-0.439-0.4946-0.1121-0.1923-0.1848-0.4051-0.214-0.6257-0.0292-0.2207-0.0143-0.445 0.0439-0.66 0.0583-0.2148 0.1586-0.4158 0.2952-0.5916 0.1367-0.1758 0.3069-0.3225 0.5008-0.432 0.1938-0.1094 0.4075-0.1792 0.6287-0.2053 0.2209-0.0259 0.445-0.0079 0.659 0.0532 0.2141 0.0614 0.4138 0.1645 0.5876 0.3037L24 23.5517l14.0889-10.9578c0.3523-0.2661 0.7951-0.3827 1.2328-0.3249 0.4376 0.058 0.835 0.2858 1.1058 0.6342 0.2711 0.3486 0.394 0.7897 0.3423 1.2282-0.0519 0.4384-0.274 0.8389-0.6187 1.1148Z"/>
                         </svg>
@@ -132,8 +117,8 @@
                     <p>From optimizing GeoJSON map queries during my OJT to leading MERN stack capstone projects, I focus on writing reliable software that solves real problems.</p>
                     <div class="about-highlights">
                         <span class="highlight-badge">Cum Laude</span>
-                        <span class="highlight-badge">Dean's Lister</span>
-                        <span class="highlight-badge">400BadRequest CTF</span>
+                        <span class="highlight-badge">Consistent Dean's Lister Awardee</span>
+                        <span class="highlight-badge">400BadRequest</span>
                     </div>
                 </article>
 
@@ -222,13 +207,6 @@
                     <div class="card-img" style="background-image: url('assets/images/achievements/InnoVission2023/3.jpg');" role="img" aria-label="InnoVision 2023 Infomercial Competition"></div>
                     <h3>InnoVision 2023 — Infomercial</h3>
                     <p>Won 1st Place in the university-wide InfoMercial Competition with SpotMap, a C++-based campus navigation system. Contributed as one of three software developers on design, development, and technical presentation.</p>
-                </article>
-
-                <article class="card card--text-only">
-                    <h4 class="card-badge">#1 Ranking</h4>
-                    <div class="card-img" data-icon="🏴" role="img" aria-label="CTF team ranking"></div>
-                    <h3>400BadRequest — CTFtime Philippines</h3>
-                    <p>Member of 400BadRequest, formerly the #1 ranked Capture the Flag team in the Philippines on CTFtime. Also placed Rank 29 at V1T CTF 2025, competing in cybersecurity and reverse engineering challenges.</p>
                 </article>
 
                 <article class="card">
@@ -326,23 +304,13 @@
                     </article>
 
                     <article class="project-card">
-                        <h3>SpotMap</h3>
-                        <ul class="project-tags">
-                            <li><span class="tag">C++</span></li>
-                            <li><span class="tag">Navigation</span></li>
-                        </ul>
-                        <img class="project-visual project-visual--cover" src="assets/images/achievements/InnoVission2023/3.jpg" alt="SpotMap campus navigation system at InnoVision 2023">
-                        <p>C++ campus navigation system that helps users navigate the university efficiently. Won 1st Place at InnoVision 2023 Infomercial Competition. Backend-focused full-stack developer on a team of three.</p>
-                    </article>
-
-                    <article class="project-card">
                         <h3>DeTechs</h3>
                         <ul class="project-tags">
                             <li><span class="tag">C#</span></li>
                             <li><span class="tag">C++</span></li>
                             <li><span class="tag">Arduino</span></li>
                         </ul>
-                        <div class="project-placeholder" aria-label="DeTechs disaster detection system">DeTechs</div>
+                        <img class="project-visual" src="assets/images/projects/DeTechs.png" aria-label="DeTechs disaster detection system">
                         <p>Disaster detection system with C# UI, C++ communication modules, and Arduino sensor integration. Served as Project Manager, Hardware Developer, and Backend Developer for the full system stack.</p>
                     </article>
 
@@ -390,12 +358,16 @@
                     <h3>Software Development</h3>
                 </article>
                 <article class="interest-item">
-                    <span aria-hidden="true">🔍</span>
-                    <h3>Reverse Engineering</h3>
+                    <span aria-hidden="true">🏋️</span>
+                    <h3>Gym</h3>
                 </article>
                 <article class="interest-item">
                     <span aria-hidden="true">🏴</span>
                     <h3>Capture the Flag</h3>
+                </article>
+                <article class="interest-item">
+                    <span aria-hidden="true">⛰️</span>
+                    <h3>Hiking</h3>
                 </article>
             </div>
         </section>
@@ -474,19 +446,13 @@
                         </svg>
                     </a>
 
-                    <a class="social-link" href="https://leetcode.com/u/NotVex/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.265 5.265 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362c.117.751.348 1.477.684 2.149l1.527 3.01c.238.475.509.926.808 1.35l3.184 4.169a1.374 1.374 0 0 0 2.198 0l3.184-4.169c.3-.424.57-.875.808-1.35l1.527-3.01a5.495 5.495 0 0 0 .684-2.149 5.527 5.527 0 0 0 .062-2.362 5.35 5.35 0 0 0-.125-.513 5.265 5.265 0 0 0-1.209-2.104l-3.854-4.126L14.444.438A1.374 1.374 0 0 0 13.483 0z"/>
-                        </svg>
-                    </a>
-
                     <a class="social-link" href="https://www.linkedin.com/in/vex-ivan-sumang-a73778332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd" d="M23 12c0 6.075-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1s11 4.925 11 11ZM6.25 17.5v-12h2.5v12h-2.5Zm7-8.71a4 4 0 0 1 5.5 3.71v5h-2.5v-5a1.5 1.5 0 0 0-3 0v5h-2.5v-9h2.5v0.29Z" clip-rule="evenodd"/>
                         </svg>
                     </a>
 
-                    <a class="social-link" href="mailto:sumangvex@gmail.com" aria-label="Email">
+                    <a class="social-link" href="#contact" aria-label="Email">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true">
                             <path d="M41.6399 5.52H6.36c-1.559 0.0017-3.0536 0.6217-4.1559 1.7241C1.1017 8.3463 0.4817 9.8411 0.48 11.3999v25.2c0.0017 1.559 0.6217 3.0536 1.7241 4.156C3.3064 41.8583 4.801 42.4783 6.36 42.48h35.2799c1.559-0.0017 3.0536-0.6217 4.156-1.7241 1.1024-1.1024 1.7224-2.597 1.7241-4.156v-25.2c-0.0017-1.5588-0.6217-3.0536-1.7241-4.1558-1.1024-1.1024-2.597-1.7224-4.156-1.7241Zm-1.4888 9.7262-15.12 11.7599c-0.2949 0.2293-0.6576 0.3537-1.0311 0.3537-0.3735 0-0.7363-0.1244-1.0312-0.3537L7.8489 15.2462c-0.1777-0.1343-0.3268-0.3023-0.439-0.4946-0.1121-0.1923-0.1848-0.4051-0.214-0.6257-0.0292-0.2207-0.0143-0.445 0.0439-0.66 0.0583-0.2148 0.1586-0.4158 0.2952-0.5916 0.1367-0.1758 0.3069-0.3225 0.5008-0.432 0.1938-0.1094 0.4075-0.1792 0.6287-0.2053 0.2209-0.0259 0.445-0.0079 0.659 0.0532 0.2141 0.0614 0.4138 0.1645 0.5876 0.3037L24 23.5517l14.0889-10.9578c0.3523-0.2661 0.7951-0.3827 1.2328-0.3249 0.4376 0.058 0.835 0.2858 1.1058 0.6342 0.2711 0.3486 0.394 0.7897 0.3423 1.2282-0.0519 0.4384-0.274 0.8389-0.6187 1.1148Z"/>
                         </svg>

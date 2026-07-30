@@ -1,31 +1,6 @@
 (function () {
   'use strict';
 
-  const THEME_KEY = 'portfolio-theme';
-  const html = document.documentElement;
-
-  function setTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_KEY, theme);
-
-    const moonBtn = document.querySelector('.theme-toggle');
-    if (moonBtn) {
-      moonBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      moonBtn.setAttribute('title', theme === 'dark' ? 'Light mode' : 'Dark mode');
-    }
-  }
-
-  function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY);
-    const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    setTheme(saved || preferred);
-
-    document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      setTheme(next);
-    });
-  }
-
   function initNav() {
     const navLinks = document.querySelectorAll('.header-nav a[data-section]');
     const sections = [...navLinks]
@@ -81,7 +56,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
     initNav();
     initLogo();
   });

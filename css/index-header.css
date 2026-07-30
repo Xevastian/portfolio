@@ -146,10 +146,6 @@ header {
     gap: 0.5rem;
     border-radius: 16px;
   }
-
-  .header-nav .theme-toggle {
-    display: none;
-  }
 }
 
 @media (max-width: 600px) {

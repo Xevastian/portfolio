@@ -197,6 +197,10 @@
     font-weight: 350;
 }
 
+.project-tags{
+    list-style: none;
+}
+
 /* Laptop */
 @media (min-width: 1024px) and (max-width: 1440px) {
     .projects {
