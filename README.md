@@ -38,6 +38,28 @@ The result is faster to load, easier to maintain, and easier for a reviewer to r
 - [Astro](https://astro.build) (static output)
 - TypeScript
 - Inter + JetBrains Mono (self-hosted via Fontsource — no external font requests)
+- [Vanta.js](https://www.vantajs.com) + [three.js](https://threejs.org) — the animated
+  WebGL background (MIT-licensed, loaded from CDN on first visit)
+
+---
+
+## Background animation (Vanta)
+
+The background is a **Vanta "net"** effect — a constellation of amber nodes that drift and
+connect, reacting to the mouse/touch. It's configured in `src/components/Background.astro`.
+
+- **Fallback** — a CSS aurora + starfield renders instantly and is used whenever Vanta
+  can't run: no JavaScript, `prefers-reduced-motion`, or a CDN that's unreachable. When
+  Vanta initializes, the CSS layer fades out automatically.
+- **To change the effect** — edit the `effect` and `script` fields at the top of
+  `Background.astro` to any matching pair from
+  `https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/` (`net`, `dots`, `waves`, `globe`,
+  `fog`, `rings`, `halo`, `cells`, `topology`, `trunk`, …). Effect-specific options live in
+  the `options` object (the current values are for `net`).
+- **Payload note** — three.js + Vanta add ~120 KB gzipped, loaded async from
+  cdnjs/jsdelivr after the page renders, so it never blocks first paint and is cached on
+  repeat visits. It is intentionally *not* bundled so the static HTML stays small and the
+  effect degrades gracefully offline.
 
 ---
 
@@ -145,7 +167,8 @@ Please review `src/data/projects.ts` and fill in or correct anything marked belo
   and reference them from `src/data/projects.ts` (the card layout can render them again).
 - **Motion & interaction system** — a subtle, cohesive animation layer meant to read as
   polish, not distraction:
-  - slow aurora drift + faint starfield backdrop with gentle pointer parallax,
+  - an animated **Vanta.js WebGL "net"** background — a drifting, mouse-reactive amber
+    constellation (see "Background animation" below),
   - reveal-on-scroll with per-card stagger,
   - cursor-following card spotlight (desktop only),
   - animated count-up stats in the hero,
