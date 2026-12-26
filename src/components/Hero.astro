@@ -1,0 +1,117 @@
+---
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { site } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">{site.role} — open to software engineering roles</p>
+    <h1 class="hero-name">{site.name}</h1>
+    <p class="hero-headline">{site.headline}</p>
+
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="#projects">
+        View my work
+        <Icon name="arrow" size={16} />
+      </a>
+      <a class="btn btn--ghost" href={base + site.resumePath} target="_blank" rel="noopener noreferrer">
+        View résumé
+      </a>
+    </div>
+
+    <div class="hero-meta">
+      <SocialLinks size={18} />
+      <div class="hero-facts">
+        <span class="hero-fact">
+          <Icon name="location" size={15} />
+          {site.location}
+        </span>
+        <span class="hero-fact">BSCS · Batangas State University · 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(3rem, 8vw, 6rem);
+    overflow: hidden;
+  }
+
+  /* Subtle radial accent, kept very restrained. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60rem 32rem at 78% -10%, rgba(232, 163, 61, 0.1), transparent 60%),
+      radial-gradient(40rem 28rem at 12% 110%, rgba(232, 163, 61, 0.05), transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero .container {
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-name {
+    font-size: clamp(2.6rem, 8vw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    margin-bottom: 1.25rem;
+    max-width: 14ch;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 42rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    color: var(--text-3);
+    font-size: 0.9rem;
+  }
+
+  .hero-fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .hero-fact svg {
+    color: var(--accent);
+  }
+</style>

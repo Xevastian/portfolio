@@ -1,0 +1,182 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+}
+
+const { project: p, featured = false } = Astro.props;
+---
+
+<article class="project-card" class:list={[{ featured }]}>
+  <header class="project-top">
+    <div class="project-heading">
+      <p class="project-context">{p.context}</p>
+      <h3 class="project-title">{p.title}</h3>
+      <p class="project-role">{p.role}</p>
+      <p class="project-tagline">{p.tagline}</p>
+    </div>
+    {!p.sourcePublic && <span class="source-note">source private</span>}
+  </header>
+
+  <dl class="project-fields">
+    <div class="field">
+      <dt>Problem</dt>
+      <dd>{p.problem}</dd>
+    </div>
+    <div class="field">
+      <dt>Solution</dt>
+      <dd>{p.solution}</dd>
+    </div>
+    <div class="field">
+      <dt>Contribution</dt>
+      <dd>{p.contribution}</dd>
+    </div>
+    <div class="field">
+      <dt>Outcome</dt>
+      <dd>{p.outcome}</dd>
+    </div>
+  </dl>
+
+  <footer class="project-foot">
+    <ul class="project-tech">
+      {p.tech.map((t) => (
+        <li>
+          <span class="chip">{t}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="project-links">
+      {p.links.map((l) => (
+        <a class="link-arrow" href={l.href} target="_blank" rel="noopener noreferrer">
+          <Icon name={l.href.includes('github.com') ? 'github' : 'external'} size={15} />
+          {l.label}
+        </a>
+      ))}
+    </div>
+  </footer>
+</article>
+
+<style>
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .project-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-context {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .project-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .featured .project-title {
+    font-size: 1.75rem;
+  }
+
+  .project-role {
+    color: var(--text-3);
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-tagline {
+    color: var(--text-2);
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 46rem;
+  }
+
+  .source-note {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.28rem 0.6rem;
+  }
+
+  .project-fields {
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .featured .project-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
+  }
+
+  .field dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    margin-bottom: 0.3rem;
+  }
+
+  .field dd {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .project-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-tech {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 720px) {
+    .featured .project-fields {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
