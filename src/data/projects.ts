@@ -22,10 +22,6 @@ export interface Project {
   featured: boolean;
   /** Whether the source code is publicly available to back the claims. */
   sourcePublic: boolean;
-  /** Path relative to the site base (public/). */
-  image: string;
-  /** Alt text; '' for decorative abstract covers. */
-  imageAlt: string;
 }
 
 export const projects: Project[] = [
@@ -48,8 +44,6 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', href: 'https://github.com/Xevastian/Meta-Learning-NSGA' }],
     featured: true,
     sourcePublic: true,
-    image: 'images/projects/meta-learning-nsga.svg',
-    imageAlt: '',
   },
   {
     slug: 'sparkmap',
@@ -70,8 +64,6 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', href: 'https://github.com/Xevastian/SparkMap' }],
     featured: true,
     sourcePublic: true,
-    image: 'images/projects/sparkmap.svg',
-    imageAlt: '',
   },
   {
     slug: 'jumping-dino',
@@ -91,8 +83,6 @@ export const projects: Project[] = [
     links: [{ label: 'GitHub', href: 'https://github.com/Xevastian/Jumping-Dino' }],
     featured: true,
     sourcePublic: true,
-    image: 'images/projects/jumping-dino.webp',
-    imageAlt: 'Screenshot of the Jumping Dino gameplay screen',
   },
   {
     slug: 'guide',
@@ -112,8 +102,6 @@ export const projects: Project[] = [
     links: [],
     featured: false,
     sourcePublic: false,
-    image: 'images/projects/guide.webp',
-    imageAlt: 'Screenshot of the ACIS BatStateU Guide disaster-information platform',
   },
   {
     slug: 'detechs',
@@ -132,8 +120,6 @@ export const projects: Project[] = [
     links: [],
     featured: false,
     sourcePublic: false,
-    image: 'images/projects/detechs.webp',
-    imageAlt: 'Screenshot of the DeTechs disaster-detection system',
   },
   {
     slug: 'medico',
@@ -151,8 +137,6 @@ export const projects: Project[] = [
     links: [],
     featured: false,
     sourcePublic: false,
-    image: 'images/projects/medico.webp',
-    imageAlt: 'Screenshot of the MediCo medical learning platform',
   },
   {
     slug: 'tapsitlog',
@@ -171,8 +155,6 @@ export const projects: Project[] = [
     links: [{ label: 'Repository (README)', href: 'https://github.com/Xevastian/TapSitLog' }],
     featured: false,
     sourcePublic: false,
-    image: 'images/projects/tapsitlog.webp',
-    imageAlt: 'Screenshot of the TapSitLog QR-ordering system',
   },
   {
     slug: 'spotmap',
@@ -189,8 +171,6 @@ export const projects: Project[] = [
     links: [],
     featured: false,
     sourcePublic: false,
-    image: 'images/projects/spotmap.svg',
-    imageAlt: '',
   },
 ];
 

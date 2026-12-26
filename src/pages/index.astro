@@ -7,18 +7,27 @@ import SocialLinks from '../components/SocialLinks.astro';
 import Icon from '../components/Icon.astro';
 import { site, education } from '../data/site';
 import { skillGroups, certifications, interests } from '../data/skills';
-import { featuredProjects, otherProjects } from '../data/projects';
+import { featuredProjects, otherProjects, projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { achievements } from '../data/achievements';
+
+const stats = [
+  { value: projects.length, label: 'Projects' },
+  { value: achievements.length, label: 'Competition placements' },
+  { value: skillGroups[0].items.length, label: 'Languages' },
+  { value: certifications.length, label: 'Certifications' },
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Layout>
-  <Hero />
+  <Hero stats={stats} />
 
   <!-- About -->
   <Section id="about" eyebrow="01 — About" title="Software engineer, competitive programmer.">
     <div class="about-grid">
-      <div class="about-intro">
+      <div class="about-intro" data-reveal>
         <p>
           I'm a Computer Science student at Batangas State University, graduating in
           <strong>July 2026 with Cum Laude honors</strong>. I combine strong algorithmic
@@ -37,7 +46,7 @@ import { achievements } from '../data/achievements';
         </div>
       </div>
 
-      <aside class="card education-card">
+      <aside class="card education-card" data-reveal style="--reveal-delay:90ms">
         <h3 class="edu-title">Education</h3>
         <p class="edu-school">{education.school}</p>
         <p class="edu-meta">{education.degree} · {education.graduation}</p>
@@ -58,15 +67,19 @@ import { achievements } from '../data/achievements';
     lead="Each project below states the problem it solves, how it was built, my specific contribution, and the outcome."
   >
     <div class="featured-list">
-      {featuredProjects.map((p) => (
-        <ProjectCard project={p} featured />
+      {featuredProjects.map((p, i) => (
+        <ProjectCard project={p} featured index={pad(i + 1)} delay={i * 90} />
       ))}
     </div>
 
-    <h3 class="more-title">More work</h3>
+    <h3 class="more-title" data-reveal>More work</h3>
     <div class="projects-grid">
-      {otherProjects.map((p) => (
-        <ProjectCard project={p} />
+      {otherProjects.map((p, i) => (
+        <ProjectCard
+          project={p}
+          index={pad(featuredProjects.length + i + 1)}
+          delay={i * 70}
+        />
       ))}
     </div>
   </Section>
@@ -74,8 +87,8 @@ import { achievements } from '../data/achievements';
   <!-- Skills -->
   <Section id="skills" eyebrow="03 — Skills" title="Core skills.">
     <div class="skills-grid">
-      {skillGroups.map((group) => (
-        <div class="card skill-group">
+      {skillGroups.map((group, i) => (
+        <div class="card skill-group" data-reveal data-spotlight style={`--reveal-delay:${i * 70}ms`}>
           <h3 class="skill-title">{group.title}</h3>
           <ul class="skill-list">
             {group.items.map((item) => (
@@ -90,8 +103,8 @@ import { achievements } from '../data/achievements';
   <!-- Experience -->
   <Section id="experience" eyebrow="04 — Experience" title="Professional experience.">
     <div class="experience-list">
-      {experience.map((job) => (
-        <article class="card experience-card">
+      {experience.map((job, i) => (
+        <article class="card experience-card" data-reveal data-spotlight style={`--reveal-delay:${i * 70}ms`}>
           <header class="exp-head">
             <div>
               <h3 class="exp-role">{job.role}</h3>
@@ -118,8 +131,8 @@ import { achievements } from '../data/achievements';
   <!-- Achievements -->
   <Section id="achievements" eyebrow="05 — Achievements" title="Recognition.">
     <div class="ach-grid">
-      {achievements.map((a) => (
-        <article class="card ach-card">
+      {achievements.map((a, i) => (
+        <article class="card ach-card" data-reveal data-spotlight style={`--reveal-delay:${i * 60}ms`}>
           <span class="ach-placement">{a.placement}</span>
           <h3 class="ach-title">{a.title}</h3>
           <p class="ach-meta">{a.organization ? `${a.organization} · ` : ''}{a.year}</p>
@@ -128,10 +141,10 @@ import { achievements } from '../data/achievements';
       ))}
     </div>
 
-    <h3 class="cert-heading">Certifications</h3>
+    <h3 class="cert-heading" data-reveal>Certifications</h3>
     <div class="cert-grid">
-      {certifications.map((c) => (
-        <article class="card cert-card">
+      {certifications.map((c, i) => (
+        <article class="card cert-card" data-reveal data-spotlight style={`--reveal-delay:${i * 70}ms`}>
           <h4 class="cert-name">{c.name}</h4>
           <p class="cert-meta">{c.issuer} · {c.date}</p>
         </article>
@@ -146,7 +159,7 @@ import { achievements } from '../data/achievements';
     title="Let's build something."
     lead="I'm open to software engineering roles, internships, and freelance work — remote or on-site."
   >
-    <div class="contact-panel card">
+    <div class="contact-panel card" data-reveal data-spotlight>
       <div class="contact-email-row">
         <a class="contact-email" href={`mailto:${site.email}`}>
           <Icon name="mail" size={22} />
@@ -173,7 +186,7 @@ import { achievements } from '../data/achievements';
       </div>
     </div>
 
-    <ul class="interest-row">
+    <ul class="interest-row" data-reveal style="--reveal-delay:90ms">
       {interests.map((i) => (
         <li><span class="chip">{i}</span></li>
       ))}
@@ -234,10 +247,18 @@ import { achievements } from '../data/achievements';
     border: 1px solid rgba(232, 163, 61, 0.25);
     border-radius: 999px;
     padding: 0.35rem 0.85rem;
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .highlight:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
   }
 
   .education-card {
     padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
   }
 
   .edu-title {
@@ -306,6 +327,35 @@ import { achievements } from '../data/achievements';
 
   .skill-group {
     padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Spotlight glow for the generic cards (ProjectCard has its own) */
+  .skill-group::after,
+  .experience-card::after,
+  .ach-card::after,
+  .cert-card::after,
+  .contact-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(232, 163, 61, 0.08),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+  }
+
+  .skill-group:hover::after,
+  .experience-card:hover::after,
+  .ach-card:hover::after,
+  .cert-card:hover::after,
+  .contact-panel:hover::after {
+    opacity: 1;
   }
 
   .skill-title {
@@ -316,6 +366,8 @@ import { achievements } from '../data/achievements';
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
   }
 
   .skill-list {
@@ -323,6 +375,8 @@ import { achievements } from '../data/achievements';
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    position: relative;
+    z-index: 1;
   }
 
   /* Experience */
@@ -334,17 +388,23 @@ import { achievements } from '../data/achievements';
 
   .experience-card {
     padding: clamp(1.5rem, 4vw, 2.25rem);
+    position: relative;
+    overflow: hidden;
   }
 
   .exp-role {
     font-size: 1.25rem;
     margin-bottom: 0.25rem;
+    position: relative;
+    z-index: 1;
   }
 
   .exp-company {
     color: var(--text);
     font-weight: 500;
     font-size: 0.98rem;
+    position: relative;
+    z-index: 1;
   }
 
   .exp-period {
@@ -352,11 +412,15 @@ import { achievements } from '../data/achievements';
     font-family: var(--font-mono);
     font-size: 0.8rem;
     margin: 0.4rem 0 1.1rem;
+    position: relative;
+    z-index: 1;
   }
 
   .exp-summary {
     color: var(--text-2);
     margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
   }
 
   .exp-highlights {
@@ -368,6 +432,8 @@ import { achievements } from '../data/achievements';
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
   }
 
   .exp-highlights li::before {
@@ -381,6 +447,8 @@ import { achievements } from '../data/achievements';
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    position: relative;
+    z-index: 1;
   }
 
   /* Achievements */
@@ -393,6 +461,8 @@ import { achievements } from '../data/achievements';
 
   .ach-card {
     padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
   }
 
   .ach-placement {
@@ -408,23 +478,31 @@ import { achievements } from '../data/achievements';
     border-radius: 6px;
     padding: 0.25rem 0.6rem;
     margin-bottom: 0.9rem;
+    position: relative;
+    z-index: 1;
   }
 
   .ach-title {
     font-size: 1.08rem;
     margin-bottom: 0.3rem;
+    position: relative;
+    z-index: 1;
   }
 
   .ach-meta {
     color: var(--text-3);
     font-size: 0.82rem;
     margin-bottom: 0.7rem;
+    position: relative;
+    z-index: 1;
   }
 
   .ach-desc {
     color: var(--text-2);
     font-size: 0.9rem;
     line-height: 1.6;
+    position: relative;
+    z-index: 1;
   }
 
   .cert-heading {
@@ -441,21 +519,29 @@ import { achievements } from '../data/achievements';
 
   .cert-card {
     padding: 1.25rem 1.5rem;
+    position: relative;
+    overflow: hidden;
   }
 
   .cert-name {
     font-size: 1rem;
     margin-bottom: 0.35rem;
+    position: relative;
+    z-index: 1;
   }
 
   .cert-meta {
     color: var(--text-3);
     font-size: 0.84rem;
+    position: relative;
+    z-index: 1;
   }
 
   /* Contact */
   .contact-panel {
     padding: clamp(1.75rem, 4vw, 2.5rem);
+    position: relative;
+    overflow: hidden;
   }
 
   .contact-email-row {
@@ -464,6 +550,8 @@ import { achievements } from '../data/achievements';
     align-items: center;
     gap: 1rem;
     margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
   }
 
   .contact-email {
@@ -490,6 +578,8 @@ import { achievements } from '../data/achievements';
     flex-wrap: wrap;
     gap: 0.75rem 2rem;
     margin-bottom: 1.75rem;
+    position: relative;
+    z-index: 1;
   }
 
   .contact-detail {
@@ -502,6 +592,11 @@ import { achievements } from '../data/achievements';
 
   .contact-detail svg {
     color: var(--accent);
+  }
+
+  .contact-links {
+    position: relative;
+    z-index: 1;
   }
 
   .interest-row {

@@ -3,6 +3,11 @@ import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 import { site } from '../data/site';
 
+interface Props {
+  stats?: { value: number; label: string }[];
+}
+
+const { stats = [] } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -13,11 +18,11 @@ const base = import.meta.env.BASE_URL;
     <p class="hero-headline">{site.headline}</p>
 
     <div class="hero-actions">
-      <a class="btn btn--primary" href="#projects">
+      <a class="btn btn--primary btn--magnetic" data-magnetic href="#projects">
         View my work
         <Icon name="arrow" size={16} />
       </a>
-      <a class="btn btn--ghost" href={base + site.resumePath} target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--ghost btn--magnetic" data-magnetic href={base + site.resumePath} target="_blank" rel="noopener noreferrer">
         View résumé
       </a>
     </div>
@@ -32,6 +37,21 @@ const base = import.meta.env.BASE_URL;
         <span class="hero-fact">BSCS · Batangas State University · 2026</span>
       </div>
     </div>
+
+    {
+      stats.length > 0 && (
+        <dl class="hero-stats">
+          {stats.map((s) => (
+            <div class="stat">
+              <dt class="stat-value">
+                <span data-count={s.value}>{s.value}</span>
+              </dt>
+              <dd class="stat-label">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
   </div>
 </section>
 
@@ -46,7 +66,17 @@ const base = import.meta.env.BASE_URL;
     position: relative;
   }
 
+  /* Staggered entrance (on load). Gated behind html.js so content is
+     visible without JS. Delay is driven by a custom property so it can
+     be tuned per element without specificity fights. */
+  :global(html.js) .hero > .container > * {
+    opacity: 0;
+    animation: rise-in 0.7s var(--ease) forwards;
+    animation-delay: var(--rise-delay, 0s);
+  }
+
   .hero-eyebrow {
+    --rise-delay: 0.05s;
     font-family: var(--font-mono);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
@@ -56,6 +86,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   .hero-name {
+    --rise-delay: 0.12s;
     font-size: clamp(2.6rem, 8vw, 4.75rem);
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -65,6 +96,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   .hero-headline {
+    --rise-delay: 0.2s;
     font-size: clamp(1.05rem, 2vw, 1.3rem);
     line-height: 1.6;
     color: var(--text-2);
@@ -73,6 +105,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   .hero-actions {
+    --rise-delay: 0.28s;
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
@@ -80,6 +113,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   .hero-meta {
+    --rise-delay: 0.36s;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -102,5 +136,37 @@ const base = import.meta.env.BASE_URL;
 
   .hero-fact svg {
     color: var(--accent);
+  }
+
+  .hero-stats {
+    --rise-delay: 0.44s;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent-strong);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    margin: 0.5rem 0 0;
+    color: var(--text-3);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 720px) {
+    .hero-stats {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 1rem;
+    }
   }
 </style>

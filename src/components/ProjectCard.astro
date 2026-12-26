@@ -5,24 +5,21 @@ import type { Project } from '../data/projects';
 interface Props {
   project: Project;
   featured?: boolean;
+  index?: string;
+  delay?: number;
 }
 
-const { project: p, featured = false } = Astro.props;
-const base = import.meta.env.BASE_URL;
-const isSvg = p.image.endsWith('.svg');
+const { project: p, featured = false, index = '', delay = 0 } = Astro.props;
 ---
 
-<article class="project-card" class:list={[{ featured }]}>
-  <figure class="project-visual" class:list={[{ 'project-visual--svg': isSvg }]}>
-    <img
-      src={base + p.image}
-      alt={p.imageAlt}
-      loading="lazy"
-      decoding="async"
-      width={isSvg ? 800 : undefined}
-      height={isSvg ? 500 : undefined}
-    />
-  </figure>
+<article
+  class="project-card"
+  class:list={[{ featured }]}
+  data-reveal
+  data-spotlight
+  style={delay ? `--reveal-delay:${delay}ms` : undefined}
+>
+  {index && <span class="project-index" aria-hidden="true">{index}</span>}
 
   <div class="project-body">
     <header class="project-top">
@@ -77,59 +74,80 @@ const isSvg = p.image.endsWith('.svg');
 
 <style>
   .project-card {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+    transition: border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  /* Top accent line */
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--accent),
+      rgba(232, 163, 61, 0.15),
+      transparent
+    );
+    opacity: 0.6;
+    transition: opacity 0.3s var(--ease);
+    z-index: 2;
+  }
+
+  /* Cursor-following spotlight (JS sets --mx / --my) */
+  .project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      560px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(232, 163, 61, 0.09),
+      transparent 42%
+    );
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+    z-index: 0;
   }
 
   .project-card:hover {
     border-color: var(--border-strong);
+    box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.9);
   }
 
-  .project-visual {
-    margin: 0;
-    aspect-ratio: 16 / 10;
-    background: var(--bg-elevated);
-    overflow: hidden;
+  .project-card:hover::before {
+    opacity: 1;
   }
 
-  .project-visual img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    transition: transform 0.5s var(--ease);
+  .project-card:hover::after {
+    opacity: 1;
   }
 
-  .project-card:hover .project-visual img {
-    transform: scale(1.03);
-  }
-
-  .project-visual--svg img {
-    object-position: center;
+  /* Ghost index number */
+  .project-index {
+    position: absolute;
+    top: 0.35rem;
+    right: 1rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232, 163, 61, 0.2);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
   }
 
   .project-body {
+    position: relative;
+    z-index: 1;
     padding: clamp(1.4rem, 4vw, 2.25rem);
-  }
-
-  /* Featured: image column on the left, content on the right */
-  .project-card.featured {
-    display: grid;
-    grid-template-columns: minmax(0, 340px) 1fr;
-    align-items: start;
-  }
-
-  .project-card.featured .project-visual {
-    aspect-ratio: 16 / 10;
-    align-self: start;
-    border-radius: 0;
-  }
-
-  .project-card.featured .project-visual img {
-    object-position: center;
   }
 
   .project-top {
@@ -231,16 +249,6 @@ const isSvg = p.image.endsWith('.svg');
   .project-links {
     display: flex;
     gap: 1.25rem;
-  }
-
-  @media (max-width: 880px) {
-    .project-card.featured {
-      grid-template-columns: 1fr;
-    }
-    .project-card.featured .project-visual {
-      aspect-ratio: 16 / 10;
-      height: auto;
-    }
   }
 
   @media (max-width: 720px) {

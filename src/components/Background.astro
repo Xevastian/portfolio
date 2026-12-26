@@ -3,17 +3,20 @@ import starsUrl from '../assets/stars.svg?url';
 ---
 
 <div class="bg" aria-hidden="true">
-  <div class="bg__stars" style={`background-image:url(${starsUrl})`}></div>
-  <div class="bg__aurora bg__aurora--1"></div>
-  <div class="bg__aurora bg__aurora--2"></div>
-  <div class="bg__aurora bg__aurora--3"></div>
+  <div class="bg__inner" id="bg-inner">
+    <div class="bg__stars" style={`background-image:url(${starsUrl})`}></div>
+    <div class="bg__aurora bg__aurora--1"></div>
+    <div class="bg__aurora bg__aurora--2"></div>
+    <div class="bg__aurora bg__aurora--3"></div>
+  </div>
   <div class="bg__vignette"></div>
 </div>
 
 <style>
   /* Fixed animated backdrop — sits behind all content (z-index: -1).
      Only transforms/opacity animate, so it stays GPU-friendly, and it
-     stops completely under prefers-reduced-motion. */
+     stops completely under prefers-reduced-motion. The inner wrapper
+     carries a subtle pointer parallax driven by the global UI script. */
   .bg {
     position: fixed;
     inset: 0;
@@ -21,6 +24,13 @@ import starsUrl from '../assets/stars.svg?url';
     overflow: hidden;
     pointer-events: none;
     background: var(--bg);
+  }
+
+  .bg__inner {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.7s var(--ease);
+    will-change: transform;
   }
 
   .bg__stars {

@@ -40,14 +40,175 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={metaDescription} />
+
+    <!-- Mark JS availability before paint so animations gate on html.js -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div id="scroll-progress" aria-hidden="true"></div>
     <Background />
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
+
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
+
+    <script>
+      // Global UI motion. Everything is progressive: it respects
+      // prefers-reduced-motion, touch devices, and fails open (content
+      // stays visible if any feature is unsupported).
+      const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+      /* Scroll progress + header state + to-top */
+      const progress = document.getElementById('scroll-progress');
+      const toTop = document.getElementById('to-top');
+      let ticking = false;
+      function onScroll() {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        const p = max > 0 ? h.scrollTop / max : 0;
+        if (progress) progress.style.transform = `scaleX(${p})`;
+        document.body.classList.toggle('is-scrolled', h.scrollTop > 10);
+        if (toTop) toTop.classList.toggle('is-visible', h.scrollTop > 640);
+        ticking = false;
+      }
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            requestAnimationFrame(onScroll);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+      onScroll();
+
+      toTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+
+      /* Reveal on scroll */
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (revealEls.length) {
+        document.documentElement.classList.add('ui-ready');
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
+          );
+          revealEls.forEach((el) => {
+            // Mark anything already in view synchronously to avoid a flash.
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+              el.classList.add('is-visible');
+            } else {
+              io.observe(el);
+            }
+          });
+        }
+      }
+
+      /* Animated counters */
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+      function animateCount(el: HTMLElement) {
+        const target = parseFloat(el.dataset.count || '0');
+        const suffix = el.dataset.suffix || '';
+        const dur = 1200;
+        const start = performance.now();
+        const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+        function frame(now: number) {
+          const t = Math.min(1, (now - start) / dur);
+          el.textContent = Math.round(target * easeOut(t)) + suffix;
+          if (t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        counters.forEach((el) => {
+          el.textContent = (el.dataset.count || '0') + (el.dataset.suffix || '');
+        });
+      } else {
+        const cio = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateCount(entry.target as HTMLElement);
+                cio.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.4 }
+        );
+        counters.forEach((el) => cio.observe(el));
+      }
+
+      /* Pointer-driven effects (desktop only) */
+      if (!reduceMotion && finePointer) {
+        // Card spotlight — follows the cursor via --mx / --my.
+        document
+          .querySelectorAll<HTMLElement>('[data-spotlight]')
+          .forEach((card) => {
+            card.addEventListener('pointermove', (e: PointerEvent) => {
+              const r = card.getBoundingClientRect();
+              card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+              card.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+          });
+
+        // Magnetic primary CTAs — gentle pull toward the cursor.
+        document
+          .querySelectorAll<HTMLElement>('[data-magnetic]')
+          .forEach((btn) => {
+            btn.addEventListener('pointermove', (e: PointerEvent) => {
+              const r = btn.getBoundingClientRect();
+              const dx = e.clientX - (r.left + r.width / 2);
+              const dy = e.clientY - (r.top + r.height / 2);
+              btn.style.setProperty('--mxp', `${(dx * 0.18).toFixed(1)}px`);
+              btn.style.setProperty('--myp', `${(dy * 0.22).toFixed(1)}px`);
+            });
+            btn.addEventListener('pointerleave', () => {
+              btn.style.setProperty('--mxp', '0px');
+              btn.style.setProperty('--myp', '0px');
+            });
+          });
+
+        // Background parallax — smooth, transition-driven.
+        const bgInner = document.getElementById('bg-inner');
+        if (bgInner) {
+          window.addEventListener(
+            'pointermove',
+            (e: PointerEvent) => {
+              const x = (e.clientX / window.innerWidth - 0.5) * 2; // -1..1
+              const y = (e.clientY / window.innerHeight - 0.5) * 2;
+              bgInner.style.transform = `translate3d(${(x * -14).toFixed(1)}px, ${
+                (y * -10).toFixed(1)
+              }px, 0)`;
+            },
+            { passive: true }
+          );
+        }
+      }
+    </script>
   </body>
 </html>
