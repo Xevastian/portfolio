@@ -14,11 +14,11 @@ const vanta = {
   three: 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js',
   script: 'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js',
   options: {
-    color: 0xe8a33d, // matches --accent
+    color: 0x9a6a2c, // dimmed amber — still on-brand, but quiet
     backgroundColor: 0x0a0b0f, // matches --bg
-    points: 12.0,
-    maxDistance: 24.0,
-    spacing: 16.0,
+    points: 7.0, // sparser
+    maxDistance: 15.0, // shorter, fewer connections
+    spacing: 20.0, // more spread out
     showDots: true,
     mouseControls: true,
     touchControls: true,
@@ -45,6 +45,9 @@ const vanta = {
 
   <!-- Vanta mounts its WebGL canvas here. -->
   <div class="bg__vanta" id="vanta-bg" data-vanta={JSON.stringify(vanta)}></div>
+
+  <!-- Gentle dim so the effect reads as texture, not a light show. -->
+  <div class="bg__dim"></div>
 
   <div class="bg__vignette"></div>
 </div>
@@ -135,6 +138,12 @@ const vanta = {
   .bg__vanta {
     position: absolute;
     inset: 0;
+  }
+
+  .bg__dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 11, 15, 0.32);
   }
 
   .bg__inner {
