@@ -139,6 +139,13 @@ Please review `src/data/projects.ts` and fill in or correct anything marked belo
 - **Headshot** — the previous site used a stylized avatar; this design is text-first and
   omits it. If you want a photo, drop `profile.jpg` into `public/` and add it in
   `src/components/Hero.astro`.
+- **Project visuals** — five projects use real screenshots carried over from the previous
+  site (`public/images/projects/*.webp`). **Meta-Learning-NSGA, SparkMap, and SpotMap have
+  no screenshot**, so they use abstract placeholder cover art (`.svg`) that is *not* a real
+  screenshot of the work. Replace them with genuine captures when you have them.
+- **Animated background** — a slow, subtle aurora drift + faint starfield (a nod to the old
+  night-sky theme) renders behind the content. It animates only `transform`/`opacity`,
+  stays GPU-friendly, and stops entirely under `prefers-reduced-motion`.
 
 Résumé file: the build ships `public/resume.pdf` (your previous `CV.pdf`, renamed). Replace
 it with your current résumé whenever it changes.

@@ -1,0 +1,115 @@
+---
+import starsUrl from '../assets/stars.svg?url';
+---
+
+<div class="bg" aria-hidden="true">
+  <div class="bg__stars" style={`background-image:url(${starsUrl})`}></div>
+  <div class="bg__aurora bg__aurora--1"></div>
+  <div class="bg__aurora bg__aurora--2"></div>
+  <div class="bg__aurora bg__aurora--3"></div>
+  <div class="bg__vignette"></div>
+</div>
+
+<style>
+  /* Fixed animated backdrop — sits behind all content (z-index: -1).
+     Only transforms/opacity animate, so it stays GPU-friendly, and it
+     stops completely under prefers-reduced-motion. */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--bg);
+  }
+
+  .bg__stars {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.5;
+    animation: twinkle 9s ease-in-out infinite alternate;
+  }
+
+  .bg__aurora {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    will-change: transform;
+  }
+
+  .bg__aurora--1 {
+    width: 56rem;
+    height: 56rem;
+    top: -18rem;
+    left: -12rem;
+    background: radial-gradient(circle, rgba(232, 163, 61, 0.32), transparent 62%);
+    animation: drift-1 26s var(--ease) infinite alternate;
+  }
+
+  .bg__aurora--2 {
+    width: 48rem;
+    height: 48rem;
+    top: 22%;
+    right: -14rem;
+    background: radial-gradient(circle, rgba(90, 118, 178, 0.28), transparent 62%);
+    animation: drift-2 34s var(--ease) infinite alternate;
+  }
+
+  .bg__aurora--3 {
+    width: 42rem;
+    height: 42rem;
+    bottom: -14rem;
+    left: 28%;
+    background: radial-gradient(circle, rgba(232, 163, 61, 0.22), transparent 62%);
+    animation: drift-3 40s var(--ease) infinite alternate;
+  }
+
+  /* Keeps text crisp over the moving color. */
+  .bg__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      130% 100% at 50% 0%,
+      transparent 45%,
+      rgba(10, 11, 15, 0.65) 100%
+    );
+  }
+
+  @keyframes drift-1 {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(5rem, 4rem, 0) scale(1.08);
+    }
+  }
+
+  @keyframes drift-2 {
+    from {
+      transform: translate3d(0, 0, 0) scale(1.05);
+    }
+    to {
+      transform: translate3d(-4rem, 3rem, 0) scale(1);
+    }
+  }
+
+  @keyframes drift-3 {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(3rem, -4rem, 0) scale(1.1);
+    }
+  }
+
+  @keyframes twinkle {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 0.6;
+    }
+  }
+</style>

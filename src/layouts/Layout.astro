@@ -6,6 +6,7 @@ import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-600.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Background from '../components/Background.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -42,6 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <Background />
     <Header />
     <main id="main">
       <slot />

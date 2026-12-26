@@ -42,17 +42,6 @@ const base = import.meta.env.BASE_URL;
     overflow: hidden;
   }
 
-  /* Subtle radial accent, kept very restrained. */
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(60rem 32rem at 78% -10%, rgba(232, 163, 61, 0.1), transparent 60%),
-      radial-gradient(40rem 28rem at 12% 110%, rgba(232, 163, 61, 0.05), transparent 60%);
-    pointer-events: none;
-  }
-
   .hero .container {
     position: relative;
   }
