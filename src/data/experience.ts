@@ -13,7 +13,7 @@ export const experience: Experience[] = [
     role: 'Freelance Software Developer',
     company: 'Self-employed',
     location: 'Remote · Philippines',
-    period: '2025 – Present',
+    period: '2024 – Present',
     summary:
       'Independent software developer delivering full-stack web development work for clients over the past two years.',
     highlights: [
